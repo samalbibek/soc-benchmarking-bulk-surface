@@ -1,0 +1,6 @@
+The band-structure file of this run is not duplicated here to save space (67 MB).
+It is identical to:
+
+    ../../a/soc_full_300K_gamma/bandstructure_SCF_and_G0W0_plus_SOC
+
+(same calculation: full SOC, 300 K, Gamma-only SCF; used in both panels a and b of Fig. S6)

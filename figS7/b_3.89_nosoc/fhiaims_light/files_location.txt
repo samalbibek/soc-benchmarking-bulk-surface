@@ -1,0 +1,3 @@
+The FHI-aims light (non-SOC, 3.89 deg) files are not duplicated here.
+They are in:   ../../a_3.89_nosoc/fhiaims_light/   (control.in, aims.out, band1001-1003.out)
+with the structure in ../../a_3.89_nosoc/geometry.in

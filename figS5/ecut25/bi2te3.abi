@@ -1,0 +1,94 @@
+# 5QL Bi2Te3 slab -- ABINIT set up to reproduce the CP2K workflow
+#
+#  DS1 : SCF WITHOUT SOC, CP2K k-mesh (MP 6x6x1), Fermi-Dirac 300 K
+#  DS2 : bands WITHOUT SOC on DS1 density  -> compare with CP2K "SCF" bands
+#  DS3 : bands WITH    SOC on DS1 density  -> compare with CP2K "SCF+SOC" bands
+#
+# Changes w.r.t. ../bi2te3.abi (everything else identical):
+#  1. SOC removed from the SCF (CP2K adds SOC only after the SCF)
+#  2. k-mesh: 4-shift 12x12 (Gamma-incl., kz=0.5 on half) -> MP 6x6x1 like CP2K
+#  3. occopt 1 (fixed) -> occopt 3 Fermi-Dirac, 300 K (CP2K &SMEAR FERMI_DIRAC)
+#  4. extra no-SOC band dataset to separate basis-set from SOC differences
+
+ndtset 3
+
+# ---------- SOC switch per dataset ----------
+nspinor1 1   so_psp1 0 0
+nspinor2 1   so_psp2 0 0
+nspinor3 2   so_psp3 2 2
+
+# ---------- cell (60 A vacuum) ----------
+acell  4.386 4.386 111.8223 Angstrom
+rprim  1.0   0.0           0.0
+      -0.5   0.866025404   0.0
+       0.0   0.0           1.0
+chkprim     0
+chksymbreak 0
+chksymtnons 0
+
+ntypat 2
+znucl  83 52
+pseudos "83bi.5.hgh,52te.6.hgh"   # identical numbers to CP2K GTH-PBE-q5 / q6 (GTH_SOC_POTENTIALS)
+
+natom 25
+typat 2 1 2 1 2 2 1 2 1 2 2 1 2 1 2 2 1 2 1 2 2 1 2 1 2    # 15 Te 10 Bi
+xcart
+
+0.000000  2.532258  31.800000
+2.193000  1.266129  33.543412
+0.000000  0.000000  35.576545
+0.000000  2.532258  37.609678
+2.193000  1.266129  39.353091
+0.000000  0.000000  42.000000
+0.000000  2.532258  43.743412
+2.193000  1.266129  45.776545
+0.000000  0.000000  47.809678
+0.000000  2.532258  49.553091
+2.193000  1.266129  52.200000
+0.000000  0.000000  53.943412
+0.000000  2.532258  55.976545
+2.193000  1.266129  58.009678
+0.000000  0.000000  59.753091
+0.000000  2.532258  62.400000
+2.193000  1.266129  64.143412
+0.000000  0.000000  66.176545
+0.000000  2.532258  68.209678
+2.193000  1.266129  69.953091
+0.000000  0.000000  72.600000
+0.000000  2.532258  74.343412
+2.193000  1.266129  76.376545
+0.000000  0.000000  78.409678
+0.000000  2.532258  80.153091   Angstrom
+
+ecut     25.0
+nstep    200
+diemac   12.0
+diemix   0.7
+
+# ---------- DS1: SCF, no SOC, CP2K-equivalent sampling ----------
+kptopt1   3            # full grid, no symmetry reduction (like CP2K)
+ngkpt1    6 6 1
+nshiftk1  1
+shiftk1   0.5 0.5 0.0  # = CP2K MONKHORST-PACK 6 6 1 (k = +-1/12, +-3/12, +-5/12)
+occopt    3            # Fermi-Dirac (all datasets)
+tsmear    9.5004d-4    # Ha = 300 K, same as CP2K
+nband1    84           # 70 occupied (nspinor 1) + buffer for smearing
+tolvrs1   1.0d-12
+prtden1   1
+
+# ---------- DS2 / DS3: non-self-consistent bands on DS1 density ----------
+iscf2   -2      iscf3   -2
+getden2  1      getden3  1
+kptopt2 -2      kptopt3 -2
+nband2  100            # 70 occupied without SOC
+nband3  200            # 140 occupied with SOC (same as before)
+ndivsm  80
+kptbounds
+         0.333333333 0.333333333 0.0 #K
+         0.0 0.0 0.0 #G
+         0.5 0.0 0.0 #M
+tolwfr2 1.0d-12   tolwfr3 1.0d-12
+enunit  1
+
+prtwf   0
+prtpot  1

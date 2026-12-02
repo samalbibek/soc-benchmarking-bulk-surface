@@ -1,0 +1,109 @@
+&GLOBAL
+  PROJECT  semiconductors
+  PRINT_LEVEL MEDIUM
+  RUN_TYPE ENERGY
+  EXTENDED_FFT_LENGTHS T  
+&END GLOBAL
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    BASIS_SET_FILE_NAME  /pc2/groups/hpc-prf-metdyn/metdyn06_Bibek/otus/cp2k/cp2k/data/BASIS_MOLOPT_UZH
+    POTENTIAL_FILE_NAME  /pc2/groups/hpc-prf-metdyn/metdyn06_Bibek/otus/cp2k/cp2k/data/GTH_SOC_POTENTIALS 
+    CHARGE 0
+    &MGRID
+      CUTOFF  500
+      REL_CUTOFF  100
+    &END MGRID
+    &QS
+      METHOD GPW
+      EPS_DEFAULT 1.0E-12
+      EPS_PGF_ORB 1.0E-12
+    &END QS
+    &SCF
+      SCF_GUESS ATOMIC
+      EPS_SCF 1.0E-6
+      MAX_SCF 500
+      &PRINT
+        &RESTART ON
+        &END
+      &END
+      ADDED_MOS 100
+      CHOLESKY INVERSE
+      &SMEAR ON
+      METHOD FERMI_DIRAC
+      &END SMEAR
+      &DIAGONALIZATION
+      ALGORITHM STANDARD
+      &END DIAGONALIZATION
+      &MIXING
+          METHOD BROYDEN_MIXING
+          ALPHA 0.1
+          BETA 1.5
+          NBROYDEN 8
+      &END
+    &END SCF
+    &XC
+      &XC_FUNCTIONAL PBE
+      &END XC_FUNCTIONAL
+    &END XC
+    &KPOINTS
+      SCHEME MONKHORST-PACK 16 16 16
+      PARALLEL_GROUP_SIZE   -1
+    &END KPOINTS
+  &END DFT
+   &PROPERTIES
+    &BANDSTRUCTURE
+&SOC
+           SOC_WINDOW_OCC 10000
+      SOC_WINDOW_VIRT 10000
+         &END
+      &BANDSTRUCTURE_PATH
+        NPOINTS 21
+               SPECIAL_POINT G     0.00000 0.00000 0.00000
+               SPECIAL_POINT X     0.50000 0.00000 0.50000
+               SPECIAL_POINT W     0.50000 0.25000 0.75000
+               SPECIAL_POINT K     0.37500 0.37500 0.75000
+               SPECIAL_POINT G     0.00000 0.00000 0.00000
+               SPECIAL_POINT L     0.50000 0.50000 0.50000
+               SPECIAL_POINT U     0.62500 0.25000 0.62500
+               SPECIAL_POINT W     0.50000 0.25000 0.75000
+               SPECIAL_POINT L     0.50000 0.50000 0.50000
+               SPECIAL_POINT K     0.37500 0.37500 0.75000
+               SPECIAL_POINT U     0.62500 0.25000 0.62500
+               SPECIAL_POINT X     0.50000 0.00000 0.50000
+
+
+      &END
+    &END
+  &END PROPERTIES
+  &SUBSYS
+     &CELL
+    A   0.0000   3.2370   3.2370
+    B   3.2370   0.0000   3.2370
+    C   3.2370   3.2370   0.0000
+    ALPHA_BETA_GAMMA    90 90 90
+      PERIODIC XYZ
+      MULTIPLE_UNIT_CELL 1 1 1
+    &END CELL
+ 
+    &KIND Cd
+      BASIS_SET TZV2P-MOLOPT-PBE-GTH-q12
+      POTENTIAL        GTH-PBE
+    &END KIND
+
+    &KIND Te
+      BASIS_SET TZV2P-MOLOPT-PBE-GTH-q6
+      POTENTIAL        GTH-PBE
+    &END KIND
+    
+    &TOPOLOGY
+       MULTIPLE_UNIT_CELL 1 1 1
+    &END TOPOLOGY
+
+    &COORD
+    SCALED
+      Cd   0.00   0.00   0.00
+      Te   0.25   0.25   0.25
+    &END COORD
+  &END SUBSYS
+&END FORCE_EVAL

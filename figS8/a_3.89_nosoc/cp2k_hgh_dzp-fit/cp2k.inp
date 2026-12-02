@@ -1,0 +1,81 @@
+&GLOBAL
+  PROJECT  tbl389_upf_dzpfit
+  PRINT_LEVEL MEDIUM
+  RUN_TYPE ENERGY
+&END GLOBAL
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    BASIS_SET_FILE_NAME  BASIS_SIESTA_DZP_FIT
+    POTENTIAL_FILE_NAME  /pc2/groups/hpc-prf-metdyn/metdyn06_Bibek/otus/cp2k/cp2k/data/GTH_POTENTIALS   
+    CHARGE 0
+    &MGRID
+      CUTOFF  800                      ! ONCV Te 4d / Mo 4s4p are hard: 800 Ry as in the q24 runs
+      REL_CUTOFF  100
+    &END MGRID
+    &QS
+      METHOD GPW
+      EPS_DEFAULT 1.0E-10
+      EPS_PGF_ORB 1.0E-6          ! basis reach 14 A -> 9.6 A; monolayer test: dE = 2e-6 Ha, build_core_ppl 4x faster
+    &END QS
+    &SCF
+      SCF_GUESS ATOMIC
+      EPS_SCF 1.0E-8
+      MAX_SCF 200
+      ADDED_MOS 300
+      CHOLESKY INVERSE
+      &SMEAR ON
+        METHOD FERMI_DIRAC
+      &END SMEAR
+      &DIAGONALIZATION
+        ALGORITHM STANDARD
+      &END DIAGONALIZATION
+      &MIXING
+        METHOD BROYDEN_MIXING
+        ALPHA 0.1
+        BETA 1.5
+        NBROYDEN 8
+      &END
+    &END SCF
+    &XC
+      &XC_FUNCTIONAL PBE
+      &END XC_FUNCTIONAL
+    &END XC
+    &PRINT
+      &BAND_STRUCTURE
+        FILE_NAME band.bs
+        &KPOINT_SET                    
+          NPOINTS 15
+          SPECIAL_POINT GAMMA  0.0000000   0.0000000   0.0
+          SPECIAL_POINT M      0.5000000   0.0000000   0.0
+          SPECIAL_POINT K      0.3333333  -0.3333333   0.0
+          SPECIAL_POINT GAMMA  0.0000000   0.0000000   0.0
+        &END KPOINT_SET
+      &END BAND_STRUCTURE
+    &END PRINT
+  &END DFT
+  &SUBSYS
+    &CELL
+     A   51.43300629     0.00000000     0.00000000
+     B   25.71650314    44.54241190     0.00000000
+     C    0.00000000     0.00000000    25.00003689
+      PERIODIC XYZ
+    &END CELL
+    &KIND Mo
+      BASIS_SET  DZP-SIESTA-FIT
+      POTENTIAL  GTH-PBE
+    &END KIND
+    &KIND Te
+      BASIS_SET  DZP-SIESTA-FIT
+      POTENTIAL  GTH-PBE
+    &END KIND
+
+   &TOPOLOGY
+    COORD_FILE_NAME mote2.xyz
+    COORD_FILE_FORMAT XYZ
+    MULTIPLE_UNIT_CELL 1 1 1
+    &END TOPOLOGY
+  &END SUBSYS
+
+&END FORCE_EVAL
+

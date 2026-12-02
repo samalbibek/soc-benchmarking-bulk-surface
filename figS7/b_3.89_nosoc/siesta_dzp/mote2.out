@@ -1,0 +1,3533 @@
+Executable      : /opt/software/pc2/Siesta/5.2.2/siesta-5.2.2-mpi/build/Src/siesta
+Version         : unreleased 21e88d34b (2025-02-04)
+Architecture    : x86_64
+Compiler version: GNU-13.2.0
+Compiler flags  : -O3 -march=native -lscalapack -fallow-argument-mismatch -O3 -march=native
+Parallelisations: MPI
+NetCDF support
+NetCDF-4 support
+NetCDF-4 MPI-IO support
+Lua support
+Native ELPA support
+ELSI support. Solvers:
+   ELPA (external) 
+   NTPoly
+   OMM
+DFT-D3 support
+
+Runtime information:
+* Directory : /scratch/hpc-prf-metdyn/metdyn06_Bibek/Research/SIESTA/siesta_3.89/2_nosoc_fr
+* Running on 256 nodes in parallel.
+>> Start of run:   3-NOV-2026  16:22:05
+
+                           *********************** 
+                           *  WELCOME TO SIESTA  * 
+                           *********************** 
+
+ NOTE: Siesta V5 introduces some new defaults for basis-set generation
+ NOTE: which might lead to slightly different numerical results.
+ NOTE: Please see the manual for full details and compatibility measures.
+
+
+reinit: Reading from standard input
+reinit: Dumping input in INPUT_TMP.49771
+************************** Dump of input data file ****************************
+SystemName      mote2
+SystemLabel     mote2
+NumberOfSpecies	        2
+NumberOfAtoms           1302
+%block ChemicalSpeciesLabel
+  1 52 Te
+  2  42 Mo
+%endblock ChemicalSpeciesLabel
+LatticeConstant   51.4330062866      Ang
+%block LatticeVectors
+  1.0 0.0 0.0
+  0.5   0.8660254037844386 0.0
+0.0 0.0  0.486069195735761
+%endblock LatticeVectors
+#SPIN spin-orbit
+PAO.BasisSize   DZP
+Mesh.Cutoff   100.0 Ry
+SCF.FreeE.Tolerance 1e-5 eV
+XC.functional          GGA
+XC.authors             PBE
+MaxSCFIterations   200
+SCF.MustConverge   .false.
+NumberOfEigenStates  9982
+Diag.Algorithm   MRRR
+SCF.Mixer.History 7
+ForceAuxCell .true.
+SaveHS    .true.
+COOP.Write   .false.
+WFS.Write.For.Bands .false.
+WFS.Band.Min  9882
+WFS.Band.Max  9982
+WriteDenchar   .false.
+SaveRho .true.
+SaveElectrostaticPotential .true.
+SaveTotalPotential .true.
+#MD.TypeOfRun       CG
+#MD.VariableCell    .true.
+#MD.NumCGsteps      100
+#MD.MaxForceTol     0.001 eV/Ang
+#MD.MaxStressTol    1e-3 GPa
+AtomicCoordinatesFormat          ScaledByLatticeVectors
+%include pos_mote2.fdf
+%block kgrid_Monkhorst_Pack
+   1  0  0  0.0
+   0  1  0  0.0
+   0  0  1  0.0
+%endblock kgrid_Monkhorst_Pack
+%block Geometry.Constraints
+cell-angle gamma
+stress 3 4 5 6
+%endblock Geometry.Constraints
+#WriteDenchar   .true.
+DM.UseSaveDM   .true.
+BandLinesScale  ReciprocalLatticeVectors
+%block BandLines
+ 1   0.0000000000   0.0000000000  0.0  \Gamma
+20   0.5000000000   0.0000000000  0.0  M
+20   0.3333333333  -0.3333333333  0.0  K
+20   0.0000000000   0.0000000000  0.0  \Gamma
+%endblock BandLines
+************************** End of input data file *****************************
+
+reinit: -----------------------------------------------------------------------
+reinit: System Name: mote2
+reinit: -----------------------------------------------------------------------
+reinit: System Label: mote2
+reinit: -----------------------------------------------------------------------
+
+initatom: Reading input for the pseudopotentials and atomic orbitals ----------
+Species number:   1 Atomic number:   52 Label: Te
+Species number:   2 Atomic number:   42 Label: Mo
+
+Ground state valence configuration (from tables):   5s02  5p04  5d00  4f00
+Ground state valence configuration (from tables):   5s01  5p00  4d05  4f00
+
+---- Processing specs for species: Te
+Reading pseudopotential information in PSML from:
+  Te.psml
+PSML file version: 1.1
+Using libxc ids:  101 130
+GGA--PBE XC_GGA_X_PBE--XC_GGA_C_PBE pb
+PSML uuid: edaa6890-471a-11e8-6356-ec79ff4cd4ef
+Semicore shell(s) with 10 electrons included in the valence for Te
+
+---- Processing specs for species: Mo
+Reading pseudopotential information in PSML from:
+  Mo.psml
+PSML file version: 1.1
+Using libxc ids:  101 130
+GGA--PBE XC_GGA_X_PBE--XC_GGA_C_PBE pb
+PSML uuid: 9fbd9da0-4224-11e8-5b2e-0588bfd3c803
+Semicore shell(s) with  8 electrons included in the valence for Mo
+
+---- Pseudopotential check for Te
+
+Pseudopotential generated from a fully relativistic atomic calculation
+There are spin-orbit semi-local pseudopotentials available
+
+Pseudized shells:
+5s( 2.00) rc: 2.27
+5p( 4.00) rc: 1.92
+4d(10.00) rc: 1.81
+Valence configuration for ps generation: 4d:5s:5p: Total charge:  16.000000
+Semicore shell(s): 4d
+Fallback to non-perturbative polarization scheme for Te
+Please see the manual if this is not desired in principle
+
+---- Pseudopotential check for Mo
+
+Pseudopotential generated from a fully relativistic atomic calculation
+There are spin-orbit semi-local pseudopotentials available
+
+Pseudized shells:
+4s( 2.00) rc: 1.46
+4p( 6.00) rc: 1.46
+4d( 5.00) rc: 1.35
+Valence configuration for ps generation: 4s:4p:4d:5s: Total charge:  14.000000
+Semicore shell(s): 4s 4p
+Fallback to non-perturbative polarization scheme for Mo
+Please see the manual if this is not desired in principle
+For Te, standard SIESTA heuristics set lmxkb to 3
+ (one more than the basis l, including polarization orbitals).
+Use PS.lmax or PS.KBprojectors blocks to override.
+For Mo, standard SIESTA heuristics set lmxkb to 3
+ (one more than the basis l, including polarization orbitals).
+Use PS.lmax or PS.KBprojectors blocks to override.
+Te pseudopotential only contains V_ls up to l=2 -- lmxkb reset.
+Mo pseudopotential only contains V_ls up to l=2 -- lmxkb reset.
+
+<basis_specs>
+===============================================================================
+Te                   Z=  52    Mass=  127.60        Charge= 0.17977+309
+Lmxo=2 Lmxkb= 2    BasisType=split      Semic=T
+L=0  Nsemic=0  Cnfigmx=5
+          i=1  nzeta=2  polorb=0  (5s)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000      0.0000    
+            lambdas:    1.0000      1.0000    
+L=1  Nsemic=0  Cnfigmx=5
+          i=1  nzeta=2  polorb=0  (5p)  (to be polarized non-perturbatively)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000      0.0000    
+            lambdas:    1.0000      1.0000    
+L=2  Nsemic=1  Cnfigmx=5
+          i=1  nzeta=1  polorb=0  (4d)  (semicore shell)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+          i=2  nzeta=1  polorb=0  (5d)  (non-perturbative polarization shell)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+-------------------------------------------------------------------------------
+L=0  Nkbl=1  erefs: 0.17977+309
+L=1  Nkbl=1  erefs: 0.17977+309
+L=2  Nkbl=2  erefs: 0.17977+309 0.17977+309
+===============================================================================
+</basis_specs>
+
+Using PAO.SplitTailNorm
+atom: Called for Te                    (Z =  52)
+Maximum radius (at nrval) set to   50.00000 8518
+
+read_vps: Pseudopotential generation method:
+read_vps: ONCVPSP-3.Hamann's oncvpsp                        
+Valence charge in pseudo generation:   16.00000
+
+read_vps: Pseudopotential includes a core correction:
+read_vps: Pseudo-core for xc-correction
+
+xc_check: Exchange-correlation functional:
+xc_check: GGA Perdew, Burke & Ernzerhof 1996
+Got Vlocal (oncv-fit) from psml data
+Choosing vlocal chloc cutoff:  3.575256
+qtot up to nchloc:   15.99942675
+atom: Maximum radius for chlocal:    3.57526
+atom: Maximum radius for r*vlocal+2*Zval:    3.57526
+Reading KB projs from Te psml data
+Using (derived) scalar-relativistic projectors in PSML file
+
+PSML: Kleinman-Bylander projectors: 
+   l= 0   rc=  2.294422   Ekb=  1.571257
+   l= 0   rc=  2.294422   Ekb= 12.749547
+   l= 1   rc=  1.941952   Ekb= 11.287262
+   l= 1   rc=  1.941952   Ekb=  2.283189
+   l= 1   rc=  1.940001   Ekb=  0.059986
+   l= 1   rc=  1.941952   Ekb=  0.000184
+   l= 2   rc=  1.828279   Ekb=-11.963491
+   l= 2   rc=  1.828279   Ekb= -3.710197
+
+PSML: Total number of  Kleinman-Bylander projectors:  24
+atom: -------------------------------------------------------------------------
+
+atom: SANKEY-TYPE ORBITALS:
+atom: Selected multiple-zeta basis: split     
+
+SPLIT: Orbitals with angular momentum L= 0
+
+SPLIT: Basis orbitals for state 5s
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.010000 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    5.006988
+                 energy =   -1.097410
+                kinetic =    0.721319
+    potential(screened) =   -1.818730
+       potential(ionic) =  -16.155518
+
+   izeta = 2
+                 rmatch =    3.586028
+              splitnorm =    0.150000
+                 energy =   -0.393768
+                kinetic =    1.714760
+    potential(screened) =   -2.108528
+       potential(ionic) =  -17.592261
+
+SPLIT: Orbitals with angular momentum L= 1
+
+SPLIT: Basis orbitals for state 5p
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.010000 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    6.342382
+                 energy =   -0.425900
+                kinetic =    0.894295
+    potential(screened) =   -1.320194
+       potential(ionic) =  -13.544978
+
+   izeta = 2
+                 rmatch =    4.602776
+              splitnorm =    0.150000
+                 energy =   -0.287497
+                kinetic =    1.352592
+    potential(screened) =   -1.640090
+       potential(ionic) =  -15.396991
+
+SPLIT: Orbitals with angular momentum L= 2
+
+SPLIT: Basis orbitals for state 4d
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.010000 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    2.913641
+                 energy =   -3.044626
+                kinetic =   11.041853
+    potential(screened) =  -14.086479
+       potential(ionic) =  -34.722420
+
+SPLIT: Basis orbitals for state 5d
+SPLIT: Non-perturbative polarization orbs for state 5p
+SPLIT: rc(1st zeta) (re)set to: 6.3424 (expansion factor: 1.0000)
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    6.342382
+                 energy =    0.351904
+                kinetic =    1.340451
+    potential(screened) =   -0.988547
+       potential(ionic) =  -10.129092
+atom: Total number of Sankey-type orbitals: 18
+
+atm_pop: Valence configuration (for local Pseudopot. screening):
+ 5s( 2.00)                                                            
+ 5p( 4.00)                                                            
+ 4d(10.00) 5d( 0.00)                                                  
+Vna: chval, zval:   16.00000  16.00000
+
+Vna:  Cut-off radius for the neutral-atom potential:   6.342382
+comcore: Pseudo-core radius Rcore=  2.793391
+
+atom: _________________________________________________________________________
+
+<basis_specs>
+===============================================================================
+Mo                   Z=  42    Mass=  95.950        Charge= 0.17977+309
+Lmxo=2 Lmxkb= 2    BasisType=split      Semic=T
+L=0  Nsemic=1  Cnfigmx=5
+          i=1  nzeta=1  polorb=0  (4s)  (semicore shell)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+          i=2  nzeta=2  polorb=0  (5s)  (to be polarized non-perturbatively)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000      0.0000    
+            lambdas:    1.0000      1.0000    
+L=1  Nsemic=1  Cnfigmx=5
+          i=1  nzeta=1  polorb=0  (4p)  (semicore shell)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+          i=2  nzeta=1  polorb=0  (5p)  (non-perturbative polarization shell)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+L=2  Nsemic=0  Cnfigmx=4
+          i=1  nzeta=2  polorb=0  (4d)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000      0.0000    
+            lambdas:    1.0000      1.0000    
+-------------------------------------------------------------------------------
+L=0  Nkbl=2  erefs: 0.17977+309 0.17977+309
+L=1  Nkbl=2  erefs: 0.17977+309 0.17977+309
+L=2  Nkbl=1  erefs: 0.17977+309
+===============================================================================
+</basis_specs>
+
+Using PAO.SplitTailNorm
+atom: Called for Mo                    (Z =  42)
+Maximum radius (at nrval) set to   50.00000 8518
+
+read_vps: Pseudopotential generation method:
+read_vps: ONCVPSP-3.Hamann's oncvpsp                        
+Valence charge in pseudo generation:   14.00000
+
+read_vps: Pseudopotential includes a core correction:
+read_vps: Pseudo-core for xc-correction
+
+xc_check: Exchange-correlation functional:
+xc_check: GGA Perdew, Burke & Ernzerhof 1996
+Got Vlocal (oncv-fit) from psml data
+Choosing vlocal chloc cutoff:  6.020499
+qtot up to nchloc:   14.00000016
+atom: Maximum radius for chlocal:    6.02050
+atom: Maximum radius for r*vlocal+2*Zval:    6.02050
+Reading KB projs from Mo psml data
+Using (derived) scalar-relativistic projectors in PSML file
+
+PSML: Kleinman-Bylander projectors: 
+   l= 0   rc=  1.472648   Ekb=  2.697855
+   l= 0   rc=  1.474132   Ekb= 27.662471
+   l= 1   rc=  1.474132   Ekb= 16.007024
+   l= 1   rc=  1.474132   Ekb=  2.268517
+   l= 1   rc=  1.474132   Ekb=  0.002181
+   l= 2   rc=  1.372412   Ekb=  5.567893
+   l= 2   rc=  1.372412   Ekb=  1.945763
+   l= 2   rc=  1.372412   Ekb=  0.001185
+
+PSML: Total number of  Kleinman-Bylander projectors:  26
+atom: -------------------------------------------------------------------------
+
+atom: SANKEY-TYPE ORBITALS:
+atom: Selected multiple-zeta basis: split     
+
+SPLIT: Orbitals with angular momentum L= 0
+
+SPLIT: Basis orbitals for state 4s
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.010000 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    2.931236
+                 energy =   -4.715165
+                kinetic =    2.376501
+    potential(screened) =   -7.091666
+       potential(ionic) =  -23.976028
+
+SPLIT: Basis orbitals for state 5s
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.010000 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    7.779914
+                 energy =   -0.296320
+                kinetic =    0.763810
+    potential(screened) =   -1.060130
+       potential(ionic) =   -9.704895
+
+   izeta = 2
+                 rmatch =    5.830578
+              splitnorm =    0.150000
+                 energy =   -0.131667
+                kinetic =    1.299884
+    potential(screened) =   -1.431551
+       potential(ionic) =  -11.642746
+
+SPLIT: Orbitals with angular momentum L= 1
+
+SPLIT: Basis orbitals for state 4p
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.010000 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    3.346269
+                 energy =   -2.816860
+                kinetic =    3.762997
+    potential(screened) =   -6.579858
+       potential(ionic) =  -22.819915
+
+SPLIT: Basis orbitals for state 5p
+SPLIT: Non-perturbative polarization orbs for state 5s
+SPLIT: rc(1st zeta) (re)set to: 7.7799 (expansion factor: 1.0000)
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    7.779914
+                 energy =   -0.016767
+                kinetic =    0.751791
+    potential(screened) =   -0.768558
+       potential(ionic) =   -8.146334
+
+SPLIT: Orbitals with angular momentum L= 2
+
+SPLIT: Basis orbitals for state 4d
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.010000 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    5.680680
+                 energy =   -0.264411
+                kinetic =    3.806489
+    potential(screened) =   -4.070900
+       potential(ionic) =  -17.432712
+
+   izeta = 2
+                 rmatch =    3.889428
+              splitnorm =    0.150000
+                 energy =   -0.156196
+                kinetic =    4.930654
+    potential(screened) =   -5.086850
+       potential(ionic) =  -19.732275
+atom: Total number of Sankey-type orbitals: 19
+
+atm_pop: Valence configuration (for local Pseudopot. screening):
+ 4s( 2.00) 5s( 1.00)                                                  
+ 4p( 6.00) 5p( 0.00)                                                  
+ 4d( 5.00)                                                            
+Vna: chval, zval:   14.00000  14.00000
+
+Vna:  Cut-off radius for the neutral-atom potential:   7.779914
+comcore: Pseudo-core radius Rcore=  2.301345
+
+atom: _________________________________________________________________________
+
+prinput: Basis input 
+
+PAO.BasisType split     
+
+%block ChemicalSpeciesLabel
+    1   52 Te                      # Species index, atomic number, species label
+    2   42 Mo                      # Species index, atomic number, species label
+%endblock ChemicalSpeciesLabel
+
+%block PAO.Basis                 # Define Basis set
+# WARNING: This information might be incomplete!
+Te                    4                    # Species label, number of l-shells
+ n=5   0   2                         # n, l, Nzeta 
+   5.007      3.586   
+   1.000      1.000   
+ n=5   1   2                         # n, l, Nzeta 
+   6.342      4.603   
+   1.000      1.000   
+ n=4   2   1                         # n, l, Nzeta 
+   2.914   
+   1.000   
+ n=5   2   1                         # n, l, Nzeta 
+   6.342   
+   1.000   
+Mo                    5                    # Species label, number of l-shells
+ n=4   0   1                         # n, l, Nzeta 
+   2.931   
+   1.000   
+ n=5   0   2                         # n, l, Nzeta 
+   7.780      5.831   
+   1.000      1.000   
+ n=4   1   1                         # n, l, Nzeta 
+   3.346   
+   1.000   
+ n=5   1   1                         # n, l, Nzeta 
+   7.780   
+   1.000   
+ n=4   2   2                         # n, l, Nzeta 
+   5.681      3.889   
+   1.000      1.000   
+%endblock PAO.Basis
+
+prinput: ----------------------------------------------------------------------
+
+Dumping basis to NetCDF file Te.ion.nc
+Dumping basis to NetCDF file Mo.ion.nc
+coor:   Atomic-coordinates input format  =     Fractional
+
+siesta: Atomic coordinates (Bohr) and species
+siesta:     93.41653   0.23578  19.85875  1        1
+siesta:     93.36173   0.23219  12.96059  1        2
+siesta:      2.09308   3.15376  19.85875  1        3
+siesta:      2.11738   3.20303  12.96059  1        4
+siesta:    135.74016  74.90364  20.03129  1        5
+siesta:    135.64360  74.79857  13.13071  1        6
+siesta:    141.60606  77.85803  19.90562  1        7
+siesta:    141.56070  77.77206  13.00702  1        8
+siesta:     50.28183  80.78315  19.85875  1        9
+siesta:     50.31245  80.73760  12.96059  1       10
+siesta:     56.15850  83.70542  19.90562  1       11
+siesta:     56.25583  83.70920  13.00702  1       12
+siesta:     13.45033   2.48289  20.02127  1       13
+siesta:     13.57181   2.52791  13.12128  1       14
+siesta:    129.58079  65.24034  20.26996  1       15
+siesta:    129.51162  65.16626  13.36358  1       16
+siesta:    135.37847  68.29111  20.14429  1       17
+siesta:    135.32159  68.18112  13.24080  1       18
+siesta:     44.02231  71.28292  20.02127  1       19
+siesta:     44.00057  71.15518  13.12128  1       20
+siesta:     49.88348  74.23128  19.94700  1       21
+siesta:     49.92241  74.11619  13.04811  1       22
+siesta:     55.75882  77.16054  19.95173  1       23
+siesta:     55.86314  77.08325  13.05273  1       24
+siesta:     61.65004  80.10247  20.03129  1       25
+siesta:     61.78932  80.07167  13.13071  1       26
+siesta:     67.55752  83.09561  20.14429  1       27
+siesta:     67.68111  83.10146  13.24080  1       28
+siesta:     24.87012   1.99969  20.23802  1       29
+siesta:     24.94495   2.02153  13.33455  1       30
+siesta:     30.76247   5.15536  20.29207  1       31
+siesta:     30.78931   5.17895  13.39035  1       32
+siesta:    123.63628  55.43360  20.37011  1       33
+siesta:    123.58450  55.42812  13.46634  1       34
+siesta:    129.34571  58.55127  20.31078  1       35
+siesta:    129.30753  58.51783  13.40844  1       36
+siesta:     37.89392  61.63474  20.23802  1       37
+siesta:     37.87541  61.55896  13.33455  1       38
+siesta:     43.68480  64.67172  20.15412  1       39
+siesta:     43.69274  64.55532  13.25117  1       40
+siesta:     49.52348  67.65767  20.08212  1       41
+siesta:     49.57130  67.52483  13.18112  1       42
+siesta:     55.39071  70.60848  20.06020  1       43
+siesta:     55.49181  70.49189  13.15916  1       44
+siesta:     61.27777  73.55457  20.10442  1       45
+siesta:     61.41950  73.47558  13.20189  1       46
+siesta:     67.18335  76.53844  20.19153  1       47
+siesta:     67.32301  76.49630  13.28542  1       48
+siesta:     73.09838  79.59999  20.26996  1       49
+siesta:     73.19722  79.57712  13.36358  1       50
+siesta:     79.00870  82.74109  20.31078  1       51
+siesta:     79.05707  82.72465  13.40844  1       52
+siesta:     36.30523   1.76609  20.32249  1       53
+siesta:     36.31714   1.75492  13.42261  1       54
+siesta:     42.17793   4.99698  20.32400  1       55
+siesta:     42.17283   4.99283  13.42437  1       56
+siesta:    117.81403  45.58983  20.38561  1       57
+siesta:    117.76187  45.61081  13.48208  1       58
+siesta:    123.48719  48.72489  20.35311  1       59
+siesta:    123.45033  48.73774  13.45245  1       60
+siesta:     31.97398  51.84841  20.32249  1       61
+siesta:     31.95829  51.84369  13.42261  1       62
+siesta:     37.68057  54.95399  20.29207  1       63
+siesta:     37.68756  54.91903  13.39035  1       64
+siesta:     43.43082  58.03047  20.25484  1       65
+siesta:     43.45841  57.95677  13.35050  1       66
+siesta:     49.23511  61.06367  20.21024  1       67
+siesta:     49.28538  60.95935  13.30550  1       68
+siesta:     55.08627  64.04905  20.18076  1       69
+siesta:     55.17017  63.94153  13.27680  1       70
+siesta:     60.96408  67.00988  20.19834  1       71
+siesta:     61.08672  66.92691  13.29317  1       72
+siesta:     66.86021  69.98922  20.26297  1       73
+siesta:     66.99570  69.93857  13.35386  1       74
+siesta:     72.76541  73.03697  20.33232  1       75
+siesta:     72.87615  73.00144  13.42178  1       76
+siesta:     78.66873  76.16560  20.36917  1       77
+siesta:     78.73676  76.12780  13.46150  1       78
+siesta:     84.56373  79.35527  20.37011  1       79
+siesta:     84.59416  79.31312  13.46634  1       80
+siesta:     90.44796  82.58065  20.35311  1       81
+siesta:     90.45533  82.54229  13.45245  1       82
+siesta:     47.72673   1.65004  20.33723  1       83
+siesta:     47.72220   1.62263  13.43790  1       84
+siesta:     53.59906   4.89515  20.33043  1       85
+siesta:     53.58564   4.87950  13.43093  1       86
+siesta:    112.01144  35.75532  20.37899  1       87
+siesta:    111.96117  35.79651  13.47469  1       88
+siesta:    117.68912  38.88263  20.35708  1       89
+siesta:    117.65020  38.91022  13.45610  1       90
+siesta:     26.16269  42.01522  20.33723  1       91
+siesta:     26.14134  42.03280  13.43790  1       92
+siesta:     31.83565  45.14707  20.32400  1       93
+siesta:     31.83471  45.15349  13.42437  1       94
+siesta:     37.52845  48.27211  20.31645  1       95
+siesta:     37.54659  48.26229  13.41575  1       96
+siesta:     43.25659  51.38128  20.30889  1       97
+siesta:     43.28853  51.34783  13.40608  1       98
+siesta:     49.03329  54.45945  20.29264  1       99
+siesta:     49.07505  54.39955  13.38776  1      100
+siesta:     54.86102  57.49038  20.27090  1      101
+siesta:     54.91847  57.41706  13.36643  1      102
+siesta:     60.72673  60.47710  20.27015  1      103
+siesta:     60.81196  60.41700  13.36635  1      104
+siesta:     66.61152  63.45738  20.31418  1      105
+siesta:     66.71943  63.42639  13.40666  1      106
+siesta:     72.50312  66.48699  20.38013  1      107
+siesta:     72.60517  66.47225  13.46887  1      108
+siesta:     78.38943  69.59597  20.42662  1      109
+siesta:     78.46294  69.57405  13.51513  1      110
+siesta:     84.26516  72.77392  20.43550  1      111
+siesta:     84.30824  72.73366  13.52662  1      112
+siesta:     90.13332  75.99420  20.41622  1      113
+siesta:     90.15468  75.94073  13.50999  1      114
+siesta:     95.99960  79.23508  20.38561  1      115
+siesta:     96.00753  79.17933  13.48208  1      116
+siesta:    101.87060  82.48050  20.35708  1      117
+siesta:    101.86626  82.43288  13.45610  1      118
+siesta:     59.15486   1.54398  20.33459  1      119
+siesta:     59.13142   1.50891  13.43463  1      120
+siesta:     65.04966   4.75478  20.31059  1      121
+siesta:     64.99506   4.73091  13.40919  1      122
+siesta:    106.12702  25.95841  20.31418  1      123
+siesta:    106.10000  26.06764  13.40666  1      124
+siesta:    111.85629  29.05171  20.33345  1      125
+siesta:    111.82983  29.12011  13.43060  1      126
+siesta:     20.35689  32.17108  20.33459  1      127
+siesta:     20.33818  32.20887  13.43463  1      128
+siesta:     26.03703  35.30708  20.33043  1      129
+siesta:     26.03003  35.32635  13.43093  1      130
+siesta:     31.71811  38.45252  20.32722  1      131
+siesta:     31.72434  38.46065  13.42734  1      132
+siesta:     37.41318  41.59911  20.32797  1      133
+siesta:     37.43170  41.59911  13.42739  1      134
+siesta:     43.13470  44.73775  20.33137  1      135
+siesta:     43.16134  44.72755  13.42992  1      136
+siesta:     48.89572  47.85542  20.33024  1      137
+siesta:     48.92463  47.82991  13.42785  1      138
+siesta:     54.70303  50.93266  20.31928  1      139
+siesta:     54.73535  50.89354  13.41664  1      140
+siesta:     60.55174  53.95735  20.31059  1      141
+siesta:     60.59974  53.92183  13.40919  1      142
+siesta:     66.42577  56.94916  20.33345  1      143
+siesta:     66.49795  56.93783  13.43060  1      144
+siesta:     72.30697  59.96158  20.39222  1      145
+siesta:     72.38842  59.97311  13.48414  1      146
+siesta:     78.18005  63.04221  20.45099  1      147
+siesta:     78.24714  63.05222  13.53960  1      148
+siesta:     84.03650  66.19710  20.48010  1      149
+siesta:     84.08053  66.18576  13.56873  1      150
+siesta:     89.87840  69.40473  20.47669  1      151
+siesta:     89.90524  69.36807  13.56621  1      152
+siesta:     95.71558  72.64070  20.45175  1      153
+siesta:     95.73239  72.58532  13.54301  1      154
+siesta:    101.55879  75.88668  20.41736  1      155
+siesta:    101.56616  75.82224  13.51073  1      156
+siesta:    107.41790  79.12718  20.37899  1      157
+siesta:    107.40731  79.06293  13.47469  1      158
+siesta:    113.30080  82.34463  20.33345  1      159
+siesta:    113.25488  82.28756  13.43060  1      160
+siesta:     70.60867   1.34333  20.27015  1      161
+siesta:     70.51381   1.29963  13.36635  1      162
+siesta:     76.52219   4.44205  20.18076  1      163
+siesta:     76.38707   4.42319  13.27680  1      164
+siesta:    105.87436  19.29146  20.19834  1      165
+siesta:    105.88475  19.43924  13.29317  1      166
+siesta:     14.45622  22.35225  20.27015  1      167
+siesta:     14.46574  22.45618  13.36635  1      168
+siesta:     20.19002  25.46066  20.31059  1      169
+siesta:     20.19683  25.52000  13.40919  1      170
+siesta:     25.90021  28.60270  20.32835  1      171
+siesta:     25.90607  28.63105  13.42786  1      172
+siesta:     31.60359  31.76497  20.33402  1      173
+siesta:     31.61153  31.77612  13.43359  1      174
+siesta:     37.31227  34.93518  20.33629  1      175
+siesta:     37.32492  34.93858  13.43563  1      176
+siesta:     43.03795  38.10293  20.33950  1      177
+siesta:     43.05476  38.10160  13.43892  1      178
+siesta:     48.79235  41.25518  20.34215  1      179
+siesta:     48.80955  41.24724  13.44145  1      180
+siesta:     54.58512  44.37417  20.33799  1      181
+siesta:     54.60042  44.35698  13.43682  1      182
+siesta:     60.41776  47.44101  20.32835  1      183
+siesta:     60.43930  47.42192  13.42786  1      184
+siesta:     66.27969  50.45776  20.33459  1      185
+siesta:     66.32183  50.45493  13.43463  1      186
+siesta:     72.15352  53.46300  20.37899  1      187
+siesta:     72.21456  53.48586  13.47469  1      188
+siesta:     78.02093  56.51377  20.44287  1      189
+siesta:     78.07952  56.54590  13.53356  1      190
+siesta:     83.86831  59.63598  20.49087  1      191
+siesta:     83.90913  59.65393  13.57950  1      192
+siesta:     89.69207  62.81922  20.50825  1      193
+siesta:     89.71645  62.81223  13.59698  1      194
+siesta:     95.50090  66.04045  20.50107  1      195
+siesta:     95.51677  66.00889  13.58991  1      196
+siesta:    101.30765  69.27963  20.47783  1      197
+siesta:    101.31823  69.22785  13.56733  1      198
+siesta:    107.12612  72.52032  20.44287  1      199
+siesta:    107.12461  72.45361  13.53356  1      200
+siesta:    112.96915  75.74495  20.39222  1      201
+siesta:    112.93835  75.66879  13.48414  1      202
+siesta:    118.84431  78.92951  20.31418  1      203
+siesta:    118.76343  78.85147  13.40666  1      204
+siesta:    124.74460  82.04397  20.19834  1      205
+siesta:    124.61137  81.97934  13.29317  1      206
+siesta:     82.05058   0.89871  20.06020  1      207
+siesta:     81.89903   0.86937  13.15916  1      208
+siesta:     87.94162   3.85674  19.94700  1      209
+siesta:     87.82237   3.88051  13.04811  1      210
+siesta:     99.68607   9.70818  19.95173  1      211
+siesta:     99.70100   9.83721  13.05273  1      212
+siesta:      8.35017  12.66551  20.06020  1      213
+siesta:      8.40053  12.81140  13.15916  1      214
+siesta:     14.18300  15.68159  20.18076  1      215
+siesta:     14.23423  15.80803  13.27680  1      216
+siesta:     19.97554  18.76583  20.27090  1      217
+siesta:     20.01050  18.85217  13.36643  1      218
+siesta:     25.73391  21.90797  20.31928  1      219
+siesta:     25.75149  21.95541  13.41664  1      220
+siesta:     31.47263  25.08517  20.33799  1      221
+siesta:     31.48000  25.10690  13.43682  1      222
+siesta:     37.20531  28.27843  20.34234  1      223
+siesta:     37.20984  28.28693  13.44189  1      224
+siesta:     42.94365  31.47358  20.34309  1      225
+siesta:     42.94989  31.47585  13.44304  1      226
+siesta:     48.69937  34.65701  20.34422  1      227
+siesta:     48.70675  34.65493  13.44417  1      228
+siesta:     54.48439  37.81285  20.34234  1      229
+siesta:     54.48931  37.80454  13.44189  1      230
+siesta:     60.30456  40.92089  20.33402  1      231
+siesta:     60.31023  40.90841  13.43359  1      232
+siesta:     66.15553  43.97053  20.33043  1      233
+siesta:     66.17575  43.96693  13.43093  1      234
+siesta:     72.02313  46.98237  20.35708  1      235
+siesta:     72.06640  47.00240  13.45610  1      236
+siesta:     77.88941  50.00915  20.41736  1      237
+siesta:     77.94156  50.04770  13.51073  1      238
+siesta:     83.73679  53.09526  20.47783  1      239
+siesta:     83.77647  53.13021  13.56733  1      240
+siesta:     89.55564  56.24638  20.51298  1      241
+siesta:     89.57642  56.26187  13.60162  1      242
+siesta:     95.34840  59.44304  20.52167  1      243
+siesta:     95.35728  59.43680  13.61039  1      244
+siesta:    101.12718  62.66483  20.51298  1      245
+siesta:    101.13021  62.63913  13.60162  1      246
+siesta:    106.90634  65.89532  20.49087  1      247
+siesta:    106.90162  65.85110  13.57950  1      248
+siesta:    112.70025  69.11844  20.45099  1      249
+siesta:    112.67549  69.05532  13.53960  1      250
+siesta:    118.52211  72.31245  20.38013  1      251
+siesta:    118.45843  72.23138  13.46887  1      252
+siesta:    124.37667  75.44807  20.26297  1      253
+siesta:    124.26518  75.35623  13.35386  1      254
+siesta:    130.25561  78.49998  20.10442  1      255
+siesta:    130.11615  78.41683  13.20189  1      256
+siesta:    136.13795  81.47668  19.95173  1      257
+siesta:    136.01890  81.42508  13.05273  1      258
+siesta:      7.96633   6.08462  19.94700  1      259
+siesta:      8.04655   6.17602  13.04811  1      260
+siesta:     13.83920   9.05978  20.08212  1      261
+siesta:     13.93034   9.16757  13.18111  1      262
+siesta:     19.69397  12.10708  20.21024  1      263
+siesta:     19.75935  12.20272  13.30550  1      264
+siesta:     25.51433  15.23435  20.29264  1      265
+siesta:     25.54551  15.30039  13.38776  1      266
+siesta:     31.30237  18.41714  20.33024  1      267
+siesta:     31.31012  18.45508  13.42785  1      268
+siesta:     37.07019  21.62792  20.34215  1      269
+siesta:     37.06849  21.64662  13.44145  1      270
+siesta:     42.83064  24.84650  20.34422  1      271
+siesta:     42.82875  24.85387  13.44417  1      272
+siesta:     48.59714  28.05752  20.34441  1      273
+siesta:     48.59714  28.05752  13.44461  1      274
+siesta:     54.38216  31.24568  20.34309  1      275
+siesta:     54.38103  31.23906  13.44304  1      276
+siesta:     60.19571  34.39169  20.33629  1      277
+siesta:     60.19231  34.37922  13.43563  1      278
+siesta:     66.03894  37.47780  20.32722  1      279
+siesta:     66.04290  37.46836  13.42734  1      280
+siesta:     71.90200  40.50741  20.33723  1      281
+siesta:     71.92789  40.51724  13.43790  1      282
+siesta:     77.76923  43.52058  20.38561  1      283
+siesta:     77.81345  43.55517  13.48208  1      284
+siesta:     83.62208  46.57193  20.45175  1      285
+siesta:     83.66176  46.61406  13.54301  1      286
+siesta:     89.44546  49.68600  20.50107  1      287
+siesta:     89.46492  49.71548  13.58991  1      288
+siesta:     95.23521  52.85261  20.52167  1      289
+siesta:     95.23615  52.86339  13.61039  1      290
+siesta:    100.99925  56.04984  20.52167  1      291
+siesta:    100.98942  56.04531  13.61039  1      292
+siesta:    106.75138  59.26011  20.50825  1      293
+siesta:    106.73306  59.24253  13.59698  1      294
+siesta:    112.50447  62.46924  20.48010  1      295
+siesta:    112.47253  62.43674  13.56873  1      296
+siesta:    118.27154  65.66024  20.42662  1      297
+siesta:    118.21560  65.60751  13.51513  1      298
+siesta:    124.06335  68.81041  20.33232  1      299
+siesta:    123.97719  68.73217  13.42178  1      300
+siesta:    129.88692  71.89388  20.19153  1      301
+siesta:    129.78054  71.79391  13.28542  1      302
+siesta:     19.34456   5.49634  20.15412  1      303
+siesta:     19.44131   5.56143  13.25117  1      304
+siesta:     25.22312   8.59695  20.25484  1      305
+siesta:     25.27301   8.65761  13.35050  1      306
+siesta:     31.06861  11.77063  20.30889  1      307
+siesta:     31.08146  11.81504  13.40608  1      308
+siesta:     36.88273  14.98685  20.33137  1      309
+siesta:     36.87838  15.01516  13.42992  1      310
+siesta:     42.67719  18.22057  20.33950  1      311
+siesta:     42.67002  18.23574  13.43892  1      312
+siesta:     48.46562  21.45349  20.34309  1      313
+siesta:     48.46033  21.45784  13.44304  1      314
+siesta:     54.26122  24.66924  20.34422  1      315
+siesta:     54.25593  24.66395  13.44417  1      316
+siesta:     60.07609  27.84927  20.33950  1      317
+siesta:     60.06665  27.83548  13.43892  1      318
+siesta:     65.91648  30.97242  20.32797  1      319
+siesta:     65.90722  30.95655  13.42739  1      320
+siesta:     71.77784  34.02868  20.32400  1      321
+siesta:     71.78389  34.02641  13.42437  1      322
+siesta:     77.64772  37.03996  20.35311  1      323
+siesta:     77.67719  37.06547  13.45245  1      324
+siesta:     83.50908  40.06049  20.41622  1      325
+siesta:     83.54479  40.10585  13.50999  1      326
+siesta:     89.34323  43.13451  20.47669  1      327
+siesta:     89.36156  43.17628  13.56621  1      328
+siesta:     95.13940  46.26598  20.50825  1      329
+siesta:     95.13335  46.29073  13.59698  1      330
+siesta:    100.90004  49.43429  20.51298  1      331
+siesta:    100.87622  49.44449  13.60162  1      332
+siesta:    106.63649  52.61905  20.50107  1      333
+siesta:    106.60115  52.62113  13.58991  1      334
+siesta:    112.36141  55.80626  20.47669  1      335
+siesta:    112.31625  55.80116  13.56621  1      336
+siesta:    118.08577  58.98270  20.43550  1      337
+siesta:    118.02946  58.96550  13.52662  1      338
+siesta:    123.82128  62.13344  20.36917  1      339
+siesta:    123.75438  62.09357  13.46150  1      340
+siesta:     36.62516   8.36446  20.31645  1      341
+siesta:     36.62459   8.38511  13.41575  1      342
+siesta:     42.46177  11.60116  20.32797  1      343
+siesta:     42.45270  11.61722  13.42739  1      344
+siesta:     48.28345  14.84580  20.33629  1      345
+siesta:     48.27419  14.85500  13.43563  1      346
+siesta:     54.10172  18.08149  20.34234  1      347
+siesta:     54.09209  18.08124  13.44189  1      348
+siesta:     59.92888  21.28984  20.34215  1      349
+siesta:     59.91358  21.27888  13.44145  1      350
+siesta:     65.77380  24.44795  20.33137  1      351
+siesta:     65.75151  24.43019  13.42992  1      352
+siesta:     71.63781  27.53614  20.31645  1      353
+siesta:     71.62024  27.52518  13.41575  1      354
+siesta:     77.51222  30.55820  20.32249  1      355
+siesta:     77.51581  30.57407  13.42261  1      356
+siesta:     83.38303  33.55662  20.37011  1      357
+siesta:     83.40420  33.60405  13.46634  1      358
+siesta:     89.23192  36.58888  20.43550  1      359
+siesta:     89.24515  36.64614  13.52662  1      360
+siesta:     95.04188  39.67914  20.48010  1      361
+siesta:     95.02980  39.72299  13.56873  1      362
+siesta:    100.80820  42.81401  20.49087  1      363
+siesta:    100.77211  42.84047  13.57950  1      364
+siesta:    106.53841  45.97061  20.47783  1      365
+siesta:    106.48815  45.98743  13.56733  1      366
+siesta:    112.24519  49.13288  20.45175  1      367
+siesta:    112.18889  49.14630  13.54301  1      368
+siesta:    117.94064  52.29061  20.41622  1      369
+siesta:    117.88358  52.29893  13.50999  1      370
+siesta:     48.03438   8.24249  20.32722  1      371
+siesta:     48.02417   8.24376  13.42734  1      372
+siesta:     53.88327  11.48698  20.33402  1      373
+siesta:     53.86967  11.48831  13.43359  1      374
+siesta:     59.73368  14.71352  20.33799  1      375
+siesta:     59.71119  14.70895  13.43682  1      376
+siesta:     65.59334  17.90011  20.33024  1      377
+siesta:     65.55668  17.88781  13.42785  1      378
+siesta:     71.46642  21.02075  20.30889  1      379
+siesta:     71.42145  21.00979  13.40608  1      380
+siesta:     77.34838  24.06340  20.29207  1      381
+siesta:     77.31455  24.07473  13.39035  1      382
+siesta:     83.22826  27.05313  20.31078  1      383
+siesta:     83.21844  27.10302  13.40844  1      384
+siesta:     89.09284  30.04627  20.36917  1      385
+siesta:     89.09152  30.12412  13.46150  1      386
+siesta:     94.92207  33.08910  20.42662  1      387
+siesta:     94.90413  33.16394  13.51513  1      388
+siesta:    100.70237  36.18485  20.45099  1      389
+siesta:    100.66023  36.23796  13.53960  1      390
+siesta:    106.43561  39.31122  20.44287  1      391
+siesta:    106.37854  39.34599  13.53356  1      392
+siesta:    112.13465  42.44967  20.41736  1      393
+siesta:    112.07531  42.47537  13.51073  1      394
+siesta:     59.47346   8.12888  20.32835  1      395
+siesta:     59.44606   8.11987  13.42786  1      396
+siesta:     65.35448  11.33223  20.31928  1      397
+siesta:     65.30459  11.32382  13.41664  1      398
+siesta:     71.24381  14.47884  20.29264  1      399
+siesta:     71.17106  14.47277  13.38776  1      400
+siesta:     77.13749  17.54535  20.25484  1      401
+siesta:     77.06001  17.55828  13.35050  1      402
+siesta:     83.02739  20.53830  20.23802  1      403
+siesta:     82.97107  20.59216  13.33455  1      404
+siesta:     88.90387  23.50498  20.26996  1      405
+siesta:     88.87420  23.60211  13.36358  1      406
+siesta:     94.75408  26.49812  20.33232  1      407
+siesta:     94.72951  26.61188  13.42178  1      408
+siesta:    100.55762  29.54606  20.38013  1      409
+siesta:    100.51926  29.64187  13.46887  1      410
+siesta:    106.30692  32.63878  20.39222  1      411
+siesta:    106.25628  32.70360  13.48414  1      412
+siesta:     70.95487   7.91644  20.27090  1      413
+siesta:     70.86265   7.90346  13.36643  1      414
+siesta:     76.86215  11.00199  20.21024  1      415
+siesta:     76.74669  11.01072  13.30550  1      416
+siesta:     82.76207  14.00469  20.15412  1      417
+siesta:     82.65737  14.05595  13.25117  1      418
+siesta:     88.64686  16.95872  20.14429  1      419
+siesta:     88.58015  17.06287  13.24080  1      420
+siesta:     94.51276  19.91318  20.19153  1      421
+siesta:     94.47931  20.05528  13.28542  1      422
+siesta:    100.34597  22.90802  20.26297  1      423
+siesta:    100.32216  23.05069  13.35386  1      424
+siesta:     82.42872   7.45522  20.08212  1      425
+siesta:     82.28982   7.48025  13.18111  1      426
+siesta:     88.31881  10.40689  20.02127  1      427
+siesta:     88.21922  10.48957  13.12128  1      428
+siesta:     94.19283  13.33924  20.03129  1      429
+siesta:     94.14993  13.47535  13.13071  1      430
+siesta:    100.04966  16.29086  20.10442  1      431
+siesta:    100.04720  16.45315  13.20189  1      432
+siesta:     93.81829   6.78202  19.90562  1      433
+siesta:     93.76651   6.86434  13.00702  1      434
+siesta:    141.95887  83.94050  34.28265  1      435
+siesta:    142.01367  83.93691  27.38440  1      436
+siesta:     98.90959   3.43522  34.28265  1      437
+siesta:     98.87897   3.38955  27.38440  1      438
+siesta:    136.81636  73.68307  34.12184  1      439
+siesta:    136.91594  73.76583  27.22188  1      440
+siesta:     45.16937  77.30832  34.23617  1      441
+siesta:     45.22115  77.39071  27.33753  1      442
+siesta:     50.71458  80.96967  34.28265  1      443
+siesta:     50.69020  81.01899  27.38440  1      444
+siesta:      7.65859   0.46360  34.23617  1      445
+siesta:      7.56142   0.46728  27.33753  1      446
+siesta:     13.19222   4.10112  34.11239  1      447
+siesta:     13.05289   4.07021  27.21187  1      448
+siesta:    125.91169  60.09783  33.85274  1      449
+siesta:    125.94552  60.10935  26.95108  1      450
+siesta:    131.56822  63.58041  33.90868  1      451
+siesta:    131.62453  63.63445  27.00513  1      452
+siesta:     39.98302  67.10985  34.00241  1      453
+siesta:     40.04972  67.21397  27.09886  1      454
+siesta:     45.55279  70.69730  34.11239  1      455
+siesta:     45.59569  70.83355  27.21187  1      456
+siesta:     51.10386  74.33559  34.19044  1      457
+siesta:     51.08894  74.46447  27.29142  1      458
+siesta:     56.64378  77.99675  34.19497  1      459
+siesta:     56.56347  78.08820  27.29615  1      460
+siesta:     62.16897  81.64487  34.12184  1      461
+siesta:     62.04745  81.68984  27.22188  1      462
+siesta:     19.08396   1.07131  34.00241  1      463
+siesta:     18.96038   1.07713  27.09886  1      464
+siesta:     24.60008   4.59561  33.87958  1      465
+siesta:     24.50124   4.57272  26.97320  1      466
+siesta:    120.38103  50.14634  33.81873  1      467
+siesta:    120.37498  50.14407  26.91915  1      468
+siesta:    126.11314  53.59868  33.82062  1      469
+siesta:    126.10936  53.61455  26.92066  1      470
+siesta:     34.62130  57.06973  33.83479  1      471
+siesta:     34.63112  57.11962  26.93238  1      472
+siesta:     40.27706  60.57064  33.87958  1      473
+siesta:     40.30672  60.66777  26.97320  1      474
+siesta:     45.88217  64.11746  33.95781  1      475
+siesta:     45.91562  64.25957  27.05162  1      476
+siesta:     51.45006  67.71966  34.04134  1      477
+siesta:     51.45233  67.88180  27.13873  1      478
+siesta:     56.99773  71.36135  34.08405  1      479
+siesta:     56.94728  71.50724  27.18276  1      480
+siesta:     62.52745  75.00512  34.06213  1      481
+siesta:     62.43636  75.11302  27.16103  1      482
+siesta:     68.03845  78.61128  33.99202  1      483
+siesta:     67.94171  78.67648  27.08903  1      484
+siesta:     73.54210  82.15112  33.90868  1      485
+siesta:     73.46726  82.17304  27.00513  1      486
+siesta:     30.45974   1.44807  33.83479  1      487
+siesta:     30.41155   1.43168  26.93238  1      488
+siesta:     35.99701   4.85951  33.77678  1      489
+siesta:     35.96640   4.81738  26.87304  1      490
+siesta:    114.77289  40.20581  33.81230  1      491
+siesta:    114.75267  40.20222  26.91272  1      492
+siesta:    120.52503  43.65532  33.80531  1      493
+siesta:    120.49914  43.66515  26.90592  1      494
+siesta:     29.08005  47.10728  33.79076  1      495
+siesta:     29.05057  47.13280  26.89005  1      496
+siesta:     34.80705  50.56869  33.77678  1      497
+siesta:     34.78589  50.61613  26.87304  1      498
+siesta:     40.49437  54.04862  33.78169  1      499
+siesta:     40.49570  54.12629  26.87399  1      500
+siesta:     46.13237  57.56087  33.82137  1      501
+siesta:     46.15694  57.67444  26.91083  1      502
+siesta:     51.72502  61.12206  33.88921  1      503
+siesta:     51.74883  61.26454  26.98019  1      504
+siesta:     57.28761  64.73351  33.95006  1      505
+siesta:     57.27703  64.88129  27.04482  1      506
+siesta:     62.83132  68.36462  33.96631  1      507
+siesta:     62.78011  68.49123  27.06239  1      508
+siesta:     68.35649  71.97003  33.93759  1      509
+siesta:     68.29111  72.06565  27.03291  1      510
+siesta:     73.87015  75.51516  33.89262  1      511
+siesta:     73.82026  75.57582  26.98831  1      512
+siesta:     79.38645  78.99377  33.85274  1      513
+siesta:     79.35962  79.01739  26.95108  1      514
+siesta:     84.91428  82.41776  33.82062  1      515
+siesta:     84.90237  82.40661  26.92066  1      516
+siesta:     41.85819   1.63053  33.79076  1      517
+siesta:     41.85082   1.59214  26.89005  1      518
+siesta:     47.41039   4.99334  33.76109  1      519
+siesta:     47.40245   4.93770  26.85754  1      520
+siesta:    109.19688  30.25093  33.83403  1      521
+siesta:    109.14888  30.21540  26.93256  1      522
+siesta:    114.91897  33.71782  33.80852  1      523
+siesta:    114.87683  33.71498  26.90857  1      524
+siesta:     23.46927  37.17035  33.78698  1      525
+siesta:     23.42599  37.19038  26.88608  1      526
+siesta:     29.21630  40.61759  33.76109  1      527
+siesta:     29.17208  40.65217  26.85754  1      528
+siesta:     34.94746  44.06690  33.73312  1      529
+siesta:     34.91193  44.11225  26.82693  1      530
+siesta:     40.64801  47.52661  33.71649  1      531
+siesta:     40.63478  47.58387  26.80746  1      532
+siesta:     46.30698  51.00881  33.72802  1      533
+siesta:     46.32493  51.08345  26.81653  1      534
+siesta:     51.92212  54.53088  33.77432  1      535
+siesta:     51.96048  54.62669  26.86302  1      536
+siesta:     57.50285  58.10511  33.83649  1      537
+siesta:     57.52988  58.21415  26.92898  1      538
+siesta:     63.06280  61.71656  33.87674  1      539
+siesta:     63.05336  61.82050  26.97301  1      540
+siesta:     68.60764  65.32065  33.87674  1      541
+siesta:     68.57268  65.40683  26.97225  1      542
+siesta:     74.14265  68.87239  33.85539  1      543
+siesta:     74.11147  68.93834  26.95052  1      544
+siesta:     79.67860  72.35761  33.83706  1      545
+siesta:     79.66575  72.40202  26.93427  1      546
+siesta:     85.22174  75.78765  33.82742  1      547
+siesta:     85.22230  75.80825  26.92671  1      548
+siesta:     90.76997  79.17990  33.81873  1      549
+siesta:     90.77507  79.17574  26.91915  1      550
+siesta:     96.31934  82.55004  33.80531  1      551
+siesta:     96.32388  82.52264  26.90592  1      552
+siesta:     53.26911   1.73985  33.78698  1      553
+siesta:     53.27346   1.69229  26.88608  1      554
+siesta:     58.81017   5.10980  33.76846  1      555
+siesta:     58.82075   5.04563  26.86416  1      556
+siesta:    103.76732  20.23122  33.96631  1      557
+siesta:    103.68342  20.12369  27.06239  1      558
+siesta:    109.40910  23.75575  33.87674  1      559
+siesta:    109.32387  23.69565  26.97301  1      560
+siesta:     17.90088  27.23492  33.81249  1      561
+siesta:     17.82853  27.22358  26.90970  1      562
+siesta:     23.61742  30.68688  33.76846  1      563
+siesta:     23.55638  30.70956  26.86416  1      564
+siesta:     29.34442  34.12505  33.73237  1      565
+siesta:     29.29227  34.16360  26.82580  1      566
+siesta:     35.06463  37.55869  33.70005  1      567
+siesta:     35.02494  37.60082  26.79140  1      568
+siesta:     40.76441  40.99648  33.67700  1      569
+siesta:     40.74609  41.03805  26.76646  1      570
+siesta:     46.43265  44.44976  33.67435  1      571
+siesta:     46.44474  44.49360  26.76306  1      572
+siesta:     52.06309  47.93479  33.70345  1      573
+siesta:     52.10523  47.98789  26.79216  1      574
+siesta:     57.65913  51.46915  33.75901  1      575
+siesta:     57.70978  51.53378  26.85093  1      576
+siesta:     63.23269  55.05264  33.81249  1      577
+siesta:     63.25915  55.12104  26.90970  1      578
+siesta:     68.79397  58.65276  33.83403  1      579
+siesta:     68.78716  58.71209  26.93256  1      580
+siesta:     74.34863  62.21734  33.82648  1      581
+siesta:     74.33106  62.26478  26.92387  1      582
+siesta:     79.90726  65.71768  33.81533  1      583
+siesta:     79.89951  65.75567  26.91291  1      584
+siesta:     85.47553  69.15755  33.81325  1      585
+siesta:     85.47987  69.18590  26.91178  1      586
+siesta:     91.04984  72.55547  33.81571  1      587
+siesta:     91.05891  72.57153  26.91518  1      588
+siesta:     96.62132  75.92901  33.81589  1      589
+siesta:     96.63152  75.93014  26.91594  1      590
+siesta:    102.18278  79.29329  33.81230  1      591
+siesta:    102.19620  79.27760  26.91272  1      592
+siesta:    107.72856  82.66381  33.80852  1      593
+siesta:    107.75200  82.62884  26.90857  1      594
+siesta:     64.65773   1.88521  33.81249  1      595
+siesta:     64.70366   1.82814  26.90970  1      596
+siesta:     70.16629   5.32122  33.83649  1      597
+siesta:     70.24717   5.24322  26.92898  1      598
+siesta:     98.51955  10.05654  34.19497  1      599
+siesta:     98.48062   9.94136  27.29615  1      600
+siesta:    104.08895  13.68077  34.08405  1      601
+siesta:    103.98785  13.56423  27.18276  1      602
+siesta:     12.48962  17.24575  33.95006  1      603
+siesta:     12.36695  17.16283  27.04482  1      604
+siesta:     18.12234  20.74636  33.83649  1      605
+siesta:     18.01433  20.71537  26.92898  1      606
+siesta:     23.79127  24.19964  33.75901  1      607
+siesta:     23.70983  24.21117  26.85093  1      608
+siesta:     29.48237  27.62685  33.70969  1      609
+siesta:     29.42379  27.65898  26.80028  1      610
+siesta:     35.17933  31.04253  33.67586  1      611
+siesta:     35.13965  31.07749  26.76532  1      612
+siesta:     40.86779  34.45708  33.65319  1      613
+siesta:     40.84832  34.48674  26.74208  1      614
+siesta:     46.53621  37.88202  33.64620  1      615
+siesta:     46.54226  37.90677  26.73490  1      616
+siesta:     52.17496  41.33228  33.66358  1      617
+siesta:     52.21106  41.35874  26.75229  1      618
+siesta:     57.78140  44.82676  33.70969  1      619
+siesta:     57.83847  44.86153  26.80028  1      620
+siesta:     63.36403  48.37604  33.76846  1      621
+siesta:     63.41430  48.41743  26.86416  1      622
+siesta:     68.93532  51.96369  33.80852  1      623
+siesta:     68.95403  52.00168  26.90857  1      624
+siesta:     74.50321  55.54170  33.81533  1      625
+siesta:     74.49735  55.57004  26.91480  1      626
+siesta:     80.07714  59.06585  33.80625  1      627
+siesta:     80.06978  59.08758  26.90517  1      628
+siesta:     85.66563  62.52612  33.80172  1      629
+siesta:     85.66733  62.54484  26.90101  1      630
+siesta:     91.26716  65.93689  33.80417  1      631
+siesta:     91.27434  65.95219  26.90365  1      632
+siesta:     96.87133  69.31780  33.80758  1      633
+siesta:     96.88058  69.32687  26.90686  1      634
+siesta:    102.46681  72.68435  33.80947  1      635
+siesta:    102.48042  72.68567  26.90913  1      636
+siesta:    108.04320  76.05278  33.81533  1      637
+siesta:    108.07060  76.04390  26.91480  1      638
+siesta:    113.59219  79.44182  33.83403  1      639
+siesta:    113.64681  79.41801  26.93256  1      640
+siesta:    119.11095  82.87318  33.87674  1      641
+siesta:    119.20582  82.82934  26.97301  1      642
+siesta:     76.01423   2.19344  33.95006  1      643
+siesta:     76.14727   2.12868  27.04482  1      644
+siesta:      7.26592   7.08948  34.19044  1      645
+siesta:      7.16161   7.01211  27.29142  1      646
+siesta:     12.82243  10.69721  34.04134  1      647
+siesta:     12.68065  10.61816  27.13873  1      648
+siesta:     18.39853  14.23408  33.88921  1      649
+siesta:     18.26316  14.18347  26.98019  1      650
+siesta:     24.00803  17.70042  33.77432  1      651
+siesta:     23.90598  17.68583  26.86302  1      652
+siesta:     29.64999  21.12053  33.70345  1      653
+siesta:     29.58291  21.13054  26.79216  1      654
+siesta:     35.31199  24.51882  33.66358  1      655
+siesta:     35.27117  24.53677  26.75229  1      656
+siesta:     40.97928  27.91088  33.64147  1      657
+siesta:     40.95849  27.92637  26.73018  1      658
+siesta:     46.63901  31.30936  33.63278  1      659
+siesta:     46.63806  31.32013  26.72148  1      660
+siesta:     52.27908  34.72825  33.64147  1      661
+siesta:     52.30290  34.73846  26.73018  1      662
+siesta:     57.89100  38.18532  33.67586  1      663
+siesta:     57.94127  38.20214  26.76532  1      664
+siesta:     63.47817  41.69719  33.73237  1      665
+siesta:     63.53751  41.72307  26.82580  1      666
+siesta:     69.05305  45.26253  33.78698  1      667
+siesta:     69.09198  45.28993  26.88608  1      668
+siesta:     74.62718  48.84640  33.81230  1      669
+siesta:     74.63417  48.86567  26.91272  1      670
+siesta:     80.20867  52.39663  33.80947  1      671
+siesta:     80.20073  52.40777  26.90913  1      672
+siesta:     85.80698  55.88581  33.80134  1      673
+siesta:     85.80245  55.89432  26.90082  1      674
+siesta:     91.42589  59.31888  33.79888  1      675
+siesta:     91.42779  59.32625  26.89893  1      676
+siesta:     97.05747  62.71491  33.80002  1      677
+siesta:     97.06276  62.71926  26.90006  1      678
+siesta:    102.68923  66.09147  33.80134  1      679
+siesta:    102.69887  66.09128  26.90082  1      680
+siesta:    108.30833  69.46368  33.80625  1      681
+siesta:    108.33081  69.45915  26.90517  1      682
+siesta:    113.90173  72.84894  33.82648  1      683
+siesta:    113.95161  72.84044  26.92387  1      684
+siesta:    119.45980  76.26935  33.87674  1      685
+siesta:    119.55201  76.25630  26.97225  1      686
+siesta:    124.98422  79.74947  33.96631  1      687
+siesta:    125.11933  79.73076  27.06239  1      688
+siesta:    130.49618  83.30328  34.08405  1      689
+siesta:    130.64773  83.27399  27.18276  1      690
+siesta:     87.42176   2.74774  34.19044  1      691
+siesta:     87.54081   2.69607  27.29142  1      692
+siesta:     18.72583   7.67643  33.95781  1      693
+siesta:     18.58616   7.63434  27.05162  1      694
+siesta:     24.27901  11.17134  33.82137  1      695
+siesta:     24.16827  11.13583  26.91083  1      696
+siesta:     29.86580  14.59870  33.72802  1      697
+siesta:     29.79229  14.57676  26.81653  1      698
+siesta:     35.48339  17.98702  33.67435  1      699
+siesta:     35.43936  17.97557  26.76306  1      700
+siesta:     41.11931  21.36052  33.64620  1      701
+siesta:     41.09493  21.35334  26.73490  1      702
+siesta:     46.76014  24.73595  33.63278  1      703
+siesta:     46.75126  24.72971  26.72148  1      704
+siesta:     52.39228  28.12744  33.63278  1      705
+siesta:     52.40211  28.12290  26.72148  1      706
+siesta:     58.00401  31.55162  33.65319  1      707
+siesta:     58.03935  31.55370  26.74208  1      708
+siesta:     63.59174  35.02645  33.70005  1      709
+siesta:     63.64805  35.03968  26.79140  1      710
+siesta:     69.16473  38.56194  33.76109  1      711
+siesta:     69.21689  38.58292  26.85754  1      712
+siesta:     74.73848  42.13995  33.80531  1      713
+siesta:     74.76002  42.15752  26.90592  1      714
+siesta:     80.32148  45.71210  33.81589  1      715
+siesta:     80.31525  45.72022  26.91594  1      716
+siesta:     85.92207  49.23417  33.80758  1      717
+siesta:     85.90941  49.23757  26.90686  1      718
+siesta:     91.54703  52.69690  33.80002  1      719
+siesta:     91.54079  52.69917  26.90006  1      720
+siesta:     97.19428  56.11523  33.79851  1      721
+siesta:     97.19428  56.11523  26.89874  1      722
+siesta:    102.85307  59.50880  33.79888  1      723
+siesta:    102.85836  59.50351  26.89893  1      724
+siesta:    108.51072  62.89387  33.80172  1      725
+siesta:    108.52603  62.88290  26.90101  1      726
+siesta:    114.15382  66.28498  33.81533  1      727
+siesta:    114.19048  66.27270  26.91291  1      728
+siesta:    119.76820  69.69990  33.85539  1      729
+siesta:    119.84095  69.69386  26.95052  1      730
+siesta:    125.34384  73.16207  33.93759  1      731
+siesta:    125.45948  73.17076  27.03291  1      732
+siesta:    130.88696  76.69246  34.06213  1      733
+siesta:    131.02586  76.71759  27.16103  1      734
+siesta:    136.41952  80.29219  34.19497  1      735
+siesta:    136.53875  80.31601  27.29615  1      736
+siesta:     30.13962   8.04496  33.78169  1      737
+siesta:     30.07159   8.00713  26.87399  1      738
+siesta:     35.71091  11.43898  33.71649  1      739
+siesta:     35.66802  11.39875  26.80746  1      740
+siesta:     41.30809  14.80468  33.67700  1      741
+siesta:     41.28126  14.76804  26.76646  1      742
+siesta:     46.91963  18.16390  33.65319  1      743
+siesta:     46.90376  18.13232  26.74208  1      744
+siesta:     52.53306  21.53362  33.64147  1      745
+siesta:     52.53004  21.50792  26.73018  1      746
+siesta:     58.13591  24.93021  33.64620  1      747
+siesta:     58.15424  24.91264  26.73490  1      748
+siesta:     63.71892  28.37159  33.67700  1      749
+siesta:     63.76427  28.36649  26.76646  1      750
+siesta:     69.28643  31.87382  33.73312  1      751
+siesta:     69.34350  31.88214  26.82693  1      752
+siesta:     74.85318  35.43501  33.79076  1      753
+siesta:     74.89004  35.44786  26.89005  1      754
+siesta:     80.43184  39.01925  33.81873  1      755
+siesta:     80.43280  39.02568  26.91915  1      756
+siesta:     86.02884  42.57364  33.81571  1      757
+siesta:     86.01032  42.57345  26.91518  1      758
+siesta:     91.65191  46.07114  33.80417  1      759
+siesta:     91.63508  46.06983  26.90365  1      760
+siesta:     97.30389  49.51781  33.79888  1      761
+siesta:     97.29651  49.51574  26.89893  1      762
+siesta:    102.97836  52.93368  33.80002  1      763
+siesta:    102.97930  52.92707  26.90006  1      764
+siesta:    108.66378  56.33727  33.80417  1      765
+siesta:    108.67342  56.32347  26.90365  1      766
+siesta:    114.34865  59.74256  33.81325  1      767
+siesta:    114.37095  59.72479  26.91178  1      768
+siesta:    120.01858  63.16296  33.83706  1      769
+siesta:    120.06356  63.15200  26.93427  1      770
+siesta:    125.65715  66.61454  33.89262  1      771
+siesta:    125.73482  66.62740  26.98831  1      772
+siesta:    131.25452  70.11677  33.99202  1      773
+siesta:    131.35921  70.16799  27.08903  1      774
+siesta:     41.55753   8.23204  33.73312  1      775
+siesta:     41.53618   8.17847  26.82693  1      776
+siesta:     47.13525  11.58746  33.70005  1      777
+siesta:     47.11843  11.53207  26.79140  1      778
+siesta:     52.72109  14.94492  33.67586  1      779
+siesta:     52.71051  14.89312  26.76532  1      780
+siesta:     58.30448  18.32163  33.66358  1      781
+siesta:     58.30920  18.27734  26.75229  1      782
+siesta:     63.87539  21.73601  33.67435  1      783
+siesta:     63.90732  21.70350  26.76306  1      784
+siesta:     69.43232  25.20706  33.71649  1      785
+siesta:     69.48863  25.19005  26.80746  1      786
+siesta:     74.98735  28.74462  33.77678  1      787
+siesta:     75.03913  28.73914  26.87304  1      788
+siesta:     80.55544  32.32906  33.82062  1      789
+siesta:     80.57112  32.32434  26.92066  1      790
+siesta:     86.14373  35.91027  33.82742  1      791
+siesta:     86.12559  35.90064  26.92671  1      792
+siesta:     91.75848  39.44520  33.81325  1      793
+siesta:     91.73184  39.43480  26.91178  1      794
+siesta:     97.40668  42.92551  33.80172  1      795
+siesta:     97.38950  42.91757  26.90101  1      796
+siesta:    103.08664  46.36821  33.80134  1      797
+siesta:    103.08154  46.35990  26.90082  1      798
+siesta:    108.78946  49.79353  33.80758  1      799
+siesta:    108.79286  49.78105  26.90686  1      800
+siesta:    114.50437  53.21620  33.81571  1      801
+siesta:    114.51362  53.20032  26.91518  1      802
+siesta:    120.21738  56.64757  33.82742  1      803
+siesta:    120.23496  56.63661  26.92671  1      804
+siesta:     52.96903   8.35045  33.73237  1      805
+siesta:     52.96165   8.28607  26.82580  1      806
+siesta:     58.52746  11.71910  33.70969  1      807
+siesta:     58.52898  11.65235  26.80028  1      808
+siesta:     64.07834  15.11736  33.70345  1      809
+siesta:     64.10310  15.05430  26.79216  1      810
+siesta:     69.61846  18.56524  33.72802  1      811
+siesta:     69.67439  18.51244  26.81653  1      812
+siesta:     75.15724  22.07918  33.78169  1      813
+siesta:     75.22414  22.03931  26.87399  1      814
+siesta:     80.71039  25.65492  33.83479  1      815
+siesta:     80.74857  25.62147  26.93238  1      816
+siesta:     86.28471  29.25372  33.85274  1      817
+siesta:     86.27772  29.21876  26.95108  1      818
+siesta:     91.88567  32.82492  33.83706  1      819
+siesta:     91.85373  32.79147  26.93427  1      820
+siesta:     97.52178  36.34284  33.81533  1      821
+siesta:     97.49286  36.31732  26.91291  1      822
+siesta:    103.19756  39.81577  33.80625  1      823
+siesta:    103.18226  39.79858  26.90517  1      824
+siesta:    108.90738  43.26434  33.80947  1      825
+siesta:    108.90170  43.25186  26.90913  1      826
+siesta:    114.64005  46.70439  33.81589  1      827
+siesta:    114.63608  46.69494  26.91594  1      828
+siesta:     64.34121   8.50392  33.75901  1      829
+siesta:     64.37201   8.42773  26.85093  1      830
+siesta:     69.86129  11.94139  33.77432  1      831
+siesta:     69.92497  11.86030  26.86302  1      832
+siesta:     75.38004  15.44059  33.82137  1      833
+siesta:     75.46621  15.36238  26.91083  1      834
+siesta:     80.91430  19.00649  33.87958  1      835
+siesta:     80.98365  18.93222  26.97320  1      836
+siesta:     86.47254  22.61379  33.90868  1      837
+siesta:     86.49107  22.53801  27.00513  1      838
+siesta:     92.05555  26.21598  33.89262  1      839
+siesta:     92.02796  26.14228  26.98831  1      840
+siesta:     97.67220  29.77320  33.85539  1      841
+siesta:     97.63043  29.71311  26.95052  1      842
+siesta:    103.33249  33.27921  33.82648  1      843
+siesta:    103.30018  33.24009  26.92387  1      844
+siesta:    109.03644  36.75083  33.81533  1      845
+siesta:    109.01490  36.73155  26.91480  1      846
+siesta:     75.66804   8.81656  33.88921  1      847
+siesta:     75.77953   8.72462  26.98019  1      848
+siesta:     81.18339  12.37882  33.95781  1      849
+siesta:     81.28978  12.27891  27.05162  1      850
+siesta:     86.72444  15.99156  34.00241  1      851
+siesta:     86.78132  15.88160  27.09886  1      852
+siesta:     92.29006  19.61744  33.99202  1      853
+siesta:     92.28194  19.50103  27.08903  1      854
+siesta:     97.88252  23.21340  33.93759  1      855
+siesta:     97.83225  23.10908  27.03291  1      856
+siesta:    103.51560  26.75569  33.87674  1      857
+siesta:    103.45816  26.68237  26.97225  1      858
+siesta:     81.51901   5.75595  34.04134  1      859
+siesta:     81.65828   5.67269  27.13873  1      860
+siesta:     87.04645   9.37423  34.11239  1      861
+siesta:     87.14302   9.26903  27.21187  1      862
+siesta:     92.59771  13.01747  34.12184  1      863
+siesta:     92.61944  12.88978  27.22188  1      864
+siesta:     98.16844  16.64781  34.06213  1      865
+siesta:     98.12062  16.51500  27.16103  1      866
+siesta:     92.96356   6.40073  34.23617  1      867
+siesta:     93.00892   6.31475  27.33753  1      868
+siesta:    139.88301  81.22459  16.43565  2      869
+siesta:      0.00000   0.00000  16.38585  2      870
+siesta:      5.90851   2.94799  16.43410  2      871
+siesta:    133.63179  71.64084  16.66599  2      872
+siesta:    139.49543  74.62623  16.52180  2      873
+siesta:     48.19595  77.58176  16.43410  2      874
+siesta:     54.10456  80.52992  16.43565  2      875
+siesta:     60.01260  83.49339  16.52180  2      876
+siesta:     17.31288   2.32778  16.64990  2      877
+siesta:    127.57428  61.93993  16.86794  2      878
+siesta:    133.33851  65.00204  16.76535  2      879
+siesta:     41.95664  68.01540  16.64990  2      880
+siesta:     47.81933  70.99021  16.55508  2      881
+siesta:     53.71490  73.94649  16.52214  2      882
+siesta:     59.62332  76.90902  16.56740  2      883
+siesta:     65.52984  79.90820  16.66599  2      884
+siesta:     71.42579  82.97353  16.76535  2      885
+siesta:     28.71099   1.93765  16.83000  2      886
+siesta:     34.57726   5.12962  16.85940  2      887
+siesta:    121.69081  52.13584  16.92949  2      888
+siesta:    127.39116  55.25314  16.88427  2      889
+siesta:     35.91973  58.33944  16.83000  2      890
+siesta:     41.68188  61.38737  16.76435  2      891
+siesta:     47.49713  64.39544  16.69516  2      892
+siesta:     53.36416  67.37270  16.65119  2      893
+siesta:     59.26162  70.34184  16.66440  2      894
+siesta:     65.16834  73.33517  16.73313  2      895
+siesta:     71.06901  76.38802  16.81482  2      896
+siesta:     76.95985  79.51249  16.86794  2      897
+siesta:     82.84238  82.69744  16.88427  2      898
+siesta:     40.11813   1.74888  16.88102  2      899
+siesta:     45.98082   4.99213  16.87675  2      900
+siesta:    115.88141  42.30038  16.93455  2      901
+siesta:    121.56343  45.43147  16.90609  2      902
+siesta:     30.05269  48.55500  16.88102  2      903
+siesta:     35.75097  51.66322  16.85940  2      904
+siesta:     41.47892  54.74707  16.83578  2      905
+siesta:     47.25203  57.79671  16.80322  2      906
+siesta:     53.08014  60.80911  16.76960  2      907
+siesta:     58.95606  63.79602  16.76401  2      908
+siesta:     64.85503  66.78878  16.80762  2      909
+siesta:     70.75399  69.82670  16.87747  2      910
+siesta:     76.64162  72.93284  16.92998  2      911
+siesta:     82.51961  76.10362  16.94417  2      912
+siesta:     88.39213  79.31955  16.92949  2      913
+siesta:     94.26218  82.56119  16.90609  2      914
+siesta:     51.53302   1.63872  16.88867  2      915
+siesta:     57.40062   4.87969  16.87973  2      916
+siesta:    110.05935  32.49119  16.91793  2      917
+siesta:    115.76047  35.59998  16.90472  2      918
+siesta:     24.24972  38.72446  16.88867  2      919
+siesta:     29.93005  41.85611  16.87675  2      920
+siesta:     35.61964  44.98569  16.87129  2      921
+siesta:     41.33152  48.10316  16.86949  2      922
+siesta:     47.07913  51.19589  16.86269  2      923
+siesta:     52.87454  54.25102  16.84585  2      924
+siesta:     58.72154  57.26796  16.83381  2      925
+siesta:     64.60634  60.26884  16.85547  2      926
+siesta:     70.50020  63.29392  16.91403  2      927
+siesta:     76.38254  66.37701  16.97337  2      928
+siesta:     82.24825  69.52586  17.00154  2      929
+siesta:     88.10432  72.72611  16.99478  2      930
+siesta:     93.95794  75.95867  16.96734  2      931
+siesta:     99.81477  79.20598  16.93455  2      932
+siesta:    105.67803  82.45159  16.90472  2      933
+siesta:     62.95226   1.50346  16.87531  2      934
+siesta:     68.83176   4.68435  16.83381  2      935
+siesta:    109.89097  25.81630  16.85547  2      936
+siesta:     18.42307  28.90279  16.87531  2      937
+siesta:     24.12273  32.02254  16.87973  2      938
+siesta:     29.81289  35.16384  16.87907  2      939
+siesta:     35.50720  38.31439  16.87952  2      940
+siesta:     41.21701  41.46267  16.88327  2      941
+siesta:     46.95384  44.59413  16.88657  2      942
+siesta:     52.72903  47.69234  16.88153  2      943
+siesta:     58.55090  50.74671  16.87015  2      944
+siesta:     64.41623  53.76649  16.87531  2      945
+siesta:     70.30272  56.78570  16.91793  2      946
+siesta:     76.18186  59.84555  16.98051  2      947
+siesta:     82.03963  62.96662  17.02713  2      948
+siesta:     87.87813  66.14439  17.04089  2      949
+siesta:     93.70698  69.36089  17.02753  2      950
+siesta:     99.53584  72.59836  16.99873  2      951
+siesta:    105.37208  75.84038  16.96237  2      952
+siesta:    111.22078  79.06860  16.91793  2      953
+siesta:    117.08536  82.26035  16.85547  2      954
+siesta:     74.36810   1.21723  16.76401  2      955
+siesta:     80.26158   4.27173  16.65119  2      956
+siesta:    103.83988  16.15115  16.66440  2      957
+siesta:     12.46722  19.15937  16.76401  2      958
+siesta:     18.23799  22.22053  16.83381  2      959
+siesta:     23.97080  25.33329  16.87015  2      960
+siesta:     29.68476  28.48309  16.88415  2      961
+siesta:     35.39533  31.65291  16.88788  2      962
+siesta:     41.11421  34.82784  16.89009  2      963
+siesta:     46.85141  37.99256  16.89313  2      964
+siesta:     52.61753  41.13008  16.89256  2      965
+siesta:     58.42183  44.22337  16.88415  2      966
+siesta:     64.26808  47.27055  16.87973  2      967
+siesta:     70.14456  50.29412  16.90472  2      968
+siesta:     76.02293  53.33469  16.96237  2      969
+siesta:     81.87975  56.42571  17.02163  2      970
+siesta:     87.70956  59.57494  17.05561  2      971
+siesta:     93.51914  62.76933  17.06147  2      972
+siesta:     99.31947  65.99094  17.04813  2      973
+siesta:    105.12055  69.22256  17.02163  2      974
+siesta:    110.93108  72.44718  16.98051  2      975
+siesta:    116.75824  75.64347  16.91403  2      976
+siesta:    122.60752  78.78495  16.80762  2      977
+siesta:    128.48135  81.85254  16.66440  2      978
+siesta:     85.77920   0.68109  16.52214  2      979
+siesta:     91.68705   3.64294  16.43410  2      980
+siesta:     97.59528   6.59097  16.43565  2      981
+siesta:      6.29736   9.54518  16.52214  2      982
+siesta:     12.16581  12.52834  16.65119  2      983
+siesta:     17.99195  15.56426  16.76960  2      984
+siesta:     23.77427  18.66513  16.84585  2      985
+siesta:     29.52697  21.81840  16.88153  2      986
+siesta:     35.26588  25.00297  16.89256  2      987
+siesta:     41.00384  28.19963  16.89411  2      988
+siesta:     46.75088  31.39175  16.89457  2      989
+siesta:     52.51681  34.56252  16.89411  2      990
+siesta:     58.31166  37.69305  16.88788  2      991
+siesta:     64.14335  40.77217  16.87907  2      992
+siesta:     70.00869  43.80952  16.88867  2      993
+siesta:     75.88687  46.83913  16.93455  2      994
+siesta:     81.74860  49.90143  16.99873  2      995
+siesta:     87.57916  53.01778  17.04813  2      996
+siesta:     93.38006  56.18401  17.06948  2      997
+siesta:     99.16112  59.38389  17.06948  2      998
+siesta:    104.93290  62.59945  17.05561  2      999
+siesta:    110.70526  65.81368  17.02713  2     1000
+siesta:    116.48725  69.00769  16.97337  2     1001
+siesta:    122.28891  72.15730  16.87747  2     1002
+siesta:    128.12022  75.24039  16.73313  2     1003
+siesta:    133.98781  78.25563  16.56740  2     1004
+siesta:     11.80529   5.91773  16.55508  2     1005
+siesta:     17.67759   8.93601  16.69516  2     1006
+siesta:     23.51481  12.02312  16.80322  2     1007
+siesta:     29.31778  15.17375  16.86269  2     1008
+siesta:     35.09770  18.36613  16.88657  2     1009
+siesta:     40.86608  21.57822  16.89313  2     1010
+siesta:     46.63277  24.79150  16.89457  2     1011
+siesta:     52.40778  27.98930  16.89457  2     1012
+siesta:     58.20187  31.15289  16.89009  2     1013
+siesta:     64.02487  34.26546  16.87952  2     1014
+siesta:     69.88056  37.32436  16.87675  2     1015
+siesta:     75.75742  40.35283  16.90609  2     1016
+siesta:     81.62748  43.39057  16.96734  2     1017
+siesta:     87.46673  46.47215  17.02753  2     1018
+siesta:     93.26932  49.60531  17.06147  2     1019
+siesta:     99.04168  52.77759  17.06948  2     1020
+siesta:    104.79457  55.97085  17.06147  2     1021
+siesta:    110.53802  59.16846  17.04089  2     1022
+siesta:    116.28128  62.35340  17.00154  2     1023
+siesta:    122.03530  65.50547  16.92998  2     1024
+siesta:    127.81371  68.60386  16.81482  2     1025
+siesta:     23.19034   5.40384  16.76435  2     1026
+siesta:     29.04263   8.54823  16.83578  2     1027
+siesta:     34.86998  11.74263  16.86949  2     1028
+siesta:     40.67806  14.96374  16.88327  2     1029
+siesta:     46.47554  18.19198  16.89009  2     1030
+siesta:     52.27077  21.41060  16.89411  2     1031
+siesta:     58.07393  24.60197  16.89313  2     1032
+siesta:     63.89618  27.74647  16.88327  2     1033
+siesta:     69.74601  30.83239  16.87129  2     1034
+siesta:     75.62061  33.86880  16.88102  2     1035
+siesta:     81.49973  36.89010  16.92949  2     1036
+siesta:     87.35373  39.93747  16.99478  2     1037
+siesta:     93.16671  43.03246  17.04089  2     1038
+siesta:     98.94058  46.17130  17.05561  2     1039
+siesta:    104.68440  49.33697  17.04813  2     1040
+siesta:    110.40913  52.51227  17.02753  2     1041
+siesta:    116.12480  55.68172  16.99478  2     1042
+siesta:    121.84216  58.82963  16.94417  2     1043
+siesta:     40.42578   8.35469  16.87129  2     1044
+siesta:     46.25936  11.59290  16.87952  2     1045
+siesta:     52.08444  14.82679  16.88788  2     1046
+siesta:     57.90801  18.03963  16.89256  2     1047
+siesta:     63.73989  21.21236  16.88657  2     1048
+siesta:     69.58992  24.32701  16.86949  2     1049
+siesta:     75.46337  27.38005  16.85940  2     1050
+siesta:     81.34930  30.39492  16.88427  2     1051
+siesta:     87.22125  33.41225  16.94417  2     1052
+siesta:     93.05333  36.46624  17.00154  2     1053
+siesta:     98.83815  39.56501  17.02713  2     1054
+siesta:    104.58255  42.69704  17.02163  2     1055
+siesta:    110.29840  45.84570  16.99873  2     1056
+siesta:    115.99744  48.99607  16.96734  2     1057
+siesta:     51.83519   8.23682  16.87907  2     1058
+siesta:     57.68484  11.46627  16.88415  2     1059
+siesta:     63.53542  14.66184  16.88153  2     1060
+siesta:     69.39452  17.80304  16.86269  2     1061
+siesta:     75.27006  20.87751  16.83578  2     1062
+siesta:     81.16071  23.89559  16.83000  2     1063
+siesta:     87.04872  26.89288  16.86794  2     1064
+siesta:     92.90611  29.90718  16.92998  2     1065
+siesta:     98.71305  32.96060  16.97337  2     1066
+siesta:    104.46992  36.05276  16.98051  2     1067
+siesta:    110.18804  39.17043  16.96237  2     1068
+siesta:     63.26955   8.09273  16.87015  2     1069
+siesta:     69.14262  11.25655  16.84585  2     1070
+siesta:     75.02459  14.35285  16.80322  2     1071
+siesta:     80.91920  17.38153  16.76435  2     1072
+siesta:     86.81836  20.36992  16.76535  2     1073
+siesta:     92.70013  23.35361  16.81482  2     1074
+siesta:     98.53996  26.36149  16.87747  2     1075
+siesta:    104.32441  29.40811  16.91403  2     1076
+siesta:     74.71920   7.79935  16.76960  2     1077
+siesta:     80.61666  10.84124  16.69516  2     1078
+siesta:     86.52187  13.82951  16.64990  2     1079
+siesta:     92.42121  16.79641  16.66599  2     1080
+siesta:     98.29429  19.76994  16.73313  2     1081
+siesta:    104.12032  22.77177  16.80762  2     1082
+siesta:     86.16678   7.26481  16.55508  2     1083
+siesta:     92.07483  10.22580  16.52180  2     1084
+siesta:     97.97171  13.18069  16.56740  2     1085
+siesta:    140.28419  80.52973  30.80915  2     1086
+siesta:      0.00000   0.00000  30.85734  2     1087
+siesta:      5.50740   3.64283  30.80745  2     1088
+siesta:    135.11901  70.34316  30.59335  2     1089
+siesta:     43.47769  73.94688  30.72128  2     1090
+siesta:     48.99814  77.58176  30.80745  2     1091
+siesta:     54.50575  81.22477  30.80915  2     1092
+siesta:     11.41553   0.67929  30.72128  2     1093
+siesta:     16.93266   4.26458  30.57709  2     1094
+siesta:    124.06052  56.79270  30.38377  2     1095
+siesta:    129.75786  60.27697  30.41325  2     1096
+siesta:     38.22122  63.80282  30.47788  2     1097
+siesta:     43.82407  67.37629  30.57709  2     1098
+siesta:     49.37457  70.99210  30.67574  2     1099
+siesta:     54.89447  74.62755  30.72109  2     1100
+siesta:     60.40245  78.25507  30.68802  2     1101
+siesta:     65.91006  81.84499  30.59335  2     1102
+siesta:     22.82865   1.19919  30.47788  2     1103
+siesta:     28.36271   4.66014  30.37527  2     1104
+siesta:    118.47771  46.84820  30.36639  2     1105
+siesta:    124.21775  50.30375  30.36204  2     1106
+siesta:     32.75216  53.77782  30.35883  2     1107
+siesta:     38.45158  57.27987  30.37527  2     1108
+siesta:     44.10300  60.81914  30.42837  2     1109
+siesta:     49.69715  64.40281  30.51001  2     1110
+siesta:     55.24274  68.02163  30.57879  2     1111
+siesta:     60.76301  71.64443  30.59202  2     1112
+siesta:     66.27477  75.23680  30.54799  2     1113
+siesta:     71.78749  78.76889  30.47883  2     1114
+siesta:     77.30812  82.23502  30.41325  2     1115
+siesta:     34.24524   1.47529  30.35883  2     1116
+siesta:     39.79499   4.85325  30.31366  2     1117
+siesta:    112.86521  36.90219  30.36336  2     1118
+siesta:    118.60583  40.36323  30.35448  2     1119
+siesta:     27.16028  43.81991  30.33709  2     1120
+siesta:     32.90259  47.28265  30.31366  2     1121
+siesta:     38.62411  50.76050  30.29892  2     1122
+siesta:     44.30897  54.26557  30.31310  2     1123
+siesta:     49.94282  57.81126  30.36563  2     1124
+siesta:     55.52317  61.40098  30.43555  2     1125
+siesta:     61.06442  65.01338  30.47920  2     1126
+siesta:     66.58904  68.60839  30.47353  2     1127
+siesta:     72.11195  72.14955  30.43990  2     1128
+siesta:     77.63978  75.62457  30.40739  2     1129
+siesta:     83.17441  79.04309  30.38377  2     1130
+siesta:     88.71527  82.42380  30.36204  2     1131
+siesta:     45.66485   1.61148  30.33709  2     1132
+siesta:     51.21763   4.96669  30.30856  2     1133
+siesta:    107.31868  26.90479  30.40928  2     1134
+siesta:    113.01337  30.40626  30.36790  2     1135
+siesta:     21.54741  33.87863  30.33842  2     1136
+siesta:     27.28972  37.33362  30.30856  2     1137
+siesta:     33.03034  40.78218  30.27587  2     1138
+siesta:     38.75658  44.23528  30.24828  2     1139
+siesta:     44.45619  47.70651  30.24167  2     1140
+siesta:     50.11591  51.21214  30.26982  2     1141
+siesta:     55.72727  54.76464  30.32916  2     1142
+siesta:     61.29383  58.35644  30.38774  2     1143
+siesta:     66.83508  61.95221  30.40928  2     1144
+siesta:     72.37141  65.50755  30.39738  2     1145
+siesta:     77.91492  68.99900  30.38037  2     1146
+siesta:     83.46712  72.43018  30.37357  2     1147
+siesta:     89.02292  75.81808  30.37187  2     1148
+siesta:     94.57796  79.18066  30.36639  2     1149
+siesta:    100.13016  82.53397  30.35448  2     1150
+siesta:     57.08088   1.72122  30.33842  2     1151
+siesta:     62.62363   5.10411  30.32519  2     1152
+siesta:    101.96131  16.80006  30.59202  2     1153
+siesta:    107.55319  20.37673  30.47920  2     1154
+siesta:     16.00923  23.90390  30.38774  2     1155
+siesta:     21.70558  27.38705  30.32519  2     1156
+siesta:     27.42578  30.83806  30.28078  2     1157
+siesta:     33.15146  34.27132  30.24450  2     1158
+siesta:     38.86959  37.70060  30.21559  2     1159
+siesta:     44.56957  41.14028  30.20217  2     1160
+siesta:     50.24101  44.60774  30.21597  2     1161
+siesta:     55.87278  48.11999  30.26264  2     1162
+siesta:     61.46221  51.68155  30.32519  2     1163
+siesta:     67.02027  55.26996  30.36790  2     1164
+siesta:     72.56794  58.83946  30.37300  2     1165
+siesta:     78.12411  62.35416  30.36166  2     1166
+siesta:     83.69483  65.80650  30.35656  2     1167
+siesta:     89.27520  69.20895  30.35996  2     1168
+siesta:     94.85650  72.57984  30.36355  2     1169
+siesta:    100.43233  75.93600  30.36412  2     1170
+siesta:    105.99776  79.29309  30.36336  2     1171
+siesta:    111.54940  82.66928  30.36790  2     1172
+siesta:     68.48821   1.91246  30.38774  2     1173
+siesta:     96.79309   6.59091  30.80915  2     1174
+siesta:    102.31204  10.22627  30.72109  2     1175
+siesta:     10.66448  13.83090  30.57879  2     1176
+siesta:     16.25792  17.38397  30.43555  2     1177
+siesta:     21.90306  20.87883  30.32916  2     1178
+siesta:     27.58471  24.32720  30.26264  2     1179
+siesta:     33.28261  27.74704  30.22144  2     1180
+siesta:     38.98203  31.15497  30.19499  2     1181
+siesta:     44.67218  34.56744  30.18176  2     1182
+siesta:     50.34344  38.00145  30.18762  2     1183
+siesta:     55.98540  41.47571  30.22144  2     1184
+siesta:     61.59090  45.00231  30.28078  2     1185
+siesta:     67.16332  48.57276  30.33842  2     1186
+siesta:     72.71988  52.15021  30.36336  2     1187
+siesta:     78.28190  55.68966  30.35902  2     1188
+siesta:     83.86302  59.16959  30.35051  2     1189
+siesta:     89.46323  62.59453  30.34995  2     1190
+siesta:     95.07268  65.98073  30.35316  2     1191
+siesta:    100.68158  69.34596  30.35524  2     1192
+siesta:    106.28198  72.70646  30.35902  2     1193
+siesta:    111.86668  76.07999  30.37300  2     1194
+siesta:    117.42891  79.48831  30.40928  2     1195
+siesta:    122.96523  82.95558  30.47920  2     1196
+siesta:     79.88420   2.32024  30.57879  2     1197
+siesta:     11.02608   7.26365  30.67574  2     1198
+siesta:     16.57124  10.83748  30.51001  2     1199
+siesta:     22.15685  14.34606  30.36563  2     1200
+siesta:     27.78540  17.79568  30.26982  2     1201
+siesta:     33.44248  21.20613  30.21597  2     1202
+siesta:     39.11241  24.59781  30.18762  2     1203
+siesta:     44.78292  27.98873  30.17364  2     1204
+siesta:     50.44454  31.39515  30.17364  2     1205
+siesta:     56.08726  34.83578  30.19499  2     1206
+siesta:     61.70126  38.32705  30.24450  2     1207
+siesta:     67.28427  41.87236  30.30856  2     1208
+siesta:     72.84705  45.44829  30.35448  2     1209
+siesta:     78.41003  49.00891  30.36412  2     1210
+siesta:     83.99247  52.51984  30.35524  2     1211
+siesta:     89.60098  55.97312  30.34900  2     1212
+siesta:     95.22992  59.38105  30.34862  2     1213
+siesta:    100.86791  62.76215  30.34900  2     1214
+siesta:    106.50515  66.13305  30.35051  2     1215
+siesta:    112.13257  69.51093  30.36166  2     1216
+siesta:    117.73976  72.91622  30.39738  2     1217
+siesta:    123.31635  76.37328  30.47353  2     1218
+siesta:    128.85873  79.90102  30.59202  2     1219
+siesta:    134.37635  83.49169  30.72109  2     1220
+siesta:     91.28587   2.94814  30.80745  2     1221
+siesta:     22.47187   7.78469  30.42837  2     1222
+siesta:     28.04448  11.23984  30.31310  2     1223
+siesta:     33.65111  14.64687  30.24167  2     1224
+siesta:     39.28098  18.02833  30.20217  2     1225
+siesta:     44.92200  21.40341  30.18176  2     1226
+siesta:     50.56397  24.78886  30.17364  2     1227
+siesta:     56.19743  28.20190  30.18176  2     1228
+siesta:     61.81200  31.66047  30.21559  2     1229
+siesta:     67.40029  35.17669  30.27587  2     1230
+siesta:     72.96629  38.74128  30.33709  2     1231
+siesta:     78.52719  42.31664  30.36639  2     1232
+siesta:     84.10434  45.85837  30.36355  2     1233
+siesta:     89.71135  49.34491  30.35316  2     1234
+siesta:     95.34802  52.78099  30.34862  2     1235
+siesta:    101.00492  56.18345  30.34862  2     1236
+siesta:    106.67107  59.57078  30.34995  2     1237
+siesta:    112.33704  62.96020  30.35656  2     1238
+siesta:    117.99166  66.36964  30.38037  2     1239
+siesta:    123.62173  69.81990  30.43990  2     1240
+siesta:    129.21380  73.33158  30.54799  2     1241
+siesta:    134.76394  76.90788  30.68802  2     1242
+siesta:     33.92247   8.06921  30.29892  2     1243
+siesta:     39.50718  11.44658  30.24828  2     1244
+siesta:     45.10984  14.81177  30.21559  2     1245
+siesta:     50.72233  18.18185  30.19499  2     1246
+siesta:     56.33576  21.57330  30.18762  2     1247
+siesta:     61.94087  25.00429  30.20217  2     1248
+siesta:     67.52767  28.49102  30.24828  2     1249
+siesta:     73.09366  32.03690  30.31366  2     1250
+siesta:     78.64984  35.61775  30.36204  2     1251
+siesta:     84.21678  39.18706  30.37187  2     1252
+siesta:     89.81415  42.71008  30.35996  2     1253
+siesta:     95.44855  46.18018  30.34995  2     1254
+siesta:    101.11395  49.61022  30.34900  2     1255
+siesta:    106.79900  53.01986  30.35316  2     1256
+siesta:    112.49332  56.42628  30.35996  2     1257
+siesta:    118.18706  59.84574  30.37357  2     1258
+siesta:    123.86720  63.29524  30.40739  2     1259
+siesta:    129.51635  66.79123  30.47883  2     1260
+siesta:     45.36080   8.21400  30.27587  2     1261
+siesta:     50.93870  11.57433  30.24450  2     1262
+siesta:     56.52341  14.95015  30.22144  2     1263
+siesta:     62.10812  18.35897  30.21597  2     1264
+siesta:     67.68413  21.81935  30.24167  2     1265
+siesta:     73.24503  25.34312  30.29892  2     1266
+siesta:     78.79402  28.91961  30.35883  2     1267
+siesta:     84.34811  32.50953  30.38377  2     1268
+siesta:     89.92867  36.06958  30.37357  2     1269
+siesta:     95.55098  39.57861  30.35656  2     1270
+siesta:    101.21468  43.04267  30.35051  2     1271
+siesta:    106.90880  46.47971  30.35524  2     1272
+siesta:    112.62201  49.90729  30.36355  2     1273
+siesta:    118.34316  53.34035  30.37187  2     1274
+siesta:     56.77493   8.33237  30.28078  2     1275
+siesta:     62.33394  11.72550  30.26264  2     1276
+siesta:     67.89011  15.16496  30.26982  2     1277
+siesta:     73.43816  18.66726  30.31310  2     1278
+siesta:     78.97713  22.23282  30.37527  2     1279
+siesta:     84.51687  25.83331  30.41325  2     1280
+siesta:     90.07606  29.42568  30.40739  2     1281
+siesta:     95.67627  32.97685  30.38037  2     1282
+siesta:    101.32617  36.48041  30.36166  2     1283
+siesta:    107.01897  39.94919  30.35902  2     1284
+siesta:    112.74049  43.40059  30.36412  2     1285
+siesta:     68.16110   8.52918  30.32916  2     1286
+siesta:     73.69175  12.01535  30.36563  2     1287
+siesta:     79.21657  15.56892  30.42837  2     1288
+siesta:     84.74137  19.17070  30.47788  2     1289
+siesta:     90.27902  22.78537  30.47883  2     1290
+siesta:     95.84918  26.37604  30.43990  2     1291
+siesta:    101.47167  29.92174  30.39738  2     1292
+siesta:    107.14803  33.42604  30.37300  2     1293
+siesta:     74.01037   5.38780  30.43555  2     1294
+siesta:     79.52307   8.93238  30.51001  2     1295
+siesta:     85.03465  12.53183  30.57709  2     1296
+siesta:     90.55378  16.15729  30.59335  2     1297
+siesta:     96.09427  19.77731  30.54799  2     1298
+siesta:    101.67729  23.36363  30.47353  2     1299
+siesta:     85.39067   5.91703  30.67574  2     1300
+siesta:     90.89828   9.54650  30.72128  2     1301
+siesta:     96.41647  13.18254  30.68802  2     1302
+
+siesta: System type = slab      
+
+initatomlists: Number of atoms, orbitals, and projectors:   1302 23870 32116
+
+siesta: ******************** Simulation parameters ****************************
+siesta:
+siesta: The following are some of the parameters of the simulation.
+siesta: A complete list of the parameters used, including default values,
+siesta: can be found in file out.fdf
+siesta:
+redata: Spin configuration                          = none
+redata: Number of spin components                   = 1
+redata: Time-Reversal Symmetry                      = T
+redata: Spin spiral                                 = F
+redata: Long output                                 =   F
+redata: Number of Atomic Species                    =        2
+redata: Charge density info will appear in .RHO file
+redata: Write Mulliken charges (when)               = none
+redata: Write Mulliken Pop.                         = NO
+redata: Write Hirshfeld charges (when)              = none
+redata: Write Voronoi charges (when)                = none
+redata: Write spin charge (when)                    = none
+redata: Matel table size (NRTAB)                    =     1024
+redata: Mesh Cutoff                                 =   100.0000 Ry
+redata: Net charge of the system                    =     0.0000 |e|
+redata: Min. number of SCF Iter                     =        0
+redata: Max. number of SCF Iter                     =      200
+redata: SCF mix quantity                            = Hamiltonian
+redata: Mix DM or H after convergence               =   F
+redata: Recompute H after scf cycle                 =   F
+redata: Mix DM in first SCF step                    =   T
+redata: Write Pulay info on disk                    =   F
+redata: New DM Occupancy tolerance                  = 0.000000000001
+redata: No kicks to SCF
+redata: DM Mixing Weight for Kicks                  =     0.5000
+redata: Require Harris convergence for SCF          =   F
+redata: Harris energy tolerance for SCF             =     0.000100 eV
+redata: Require DM convergence for SCF              =   T
+redata: DM tolerance for SCF                        =     0.000100
+redata: Require EDM convergence for SCF             =   F
+redata: EDM tolerance for SCF                       =     0.001000 eV
+redata: Require H convergence for SCF               =   T
+redata: Hamiltonian tolerance for SCF               =     0.001000 eV
+redata: Require (free) Energy convergence for SCF   =   F
+redata: (free) Energy tolerance for SCF             =     0.000010 eV
+redata: Using DFT-D3 dispersion                     =   F
+redata: Using Saved Data (generic)                  =   F
+redata: Use continuation files for DM               =   T
+redata: Neglect nonoverlap interactions             =   F
+redata: Method of Calculation                       = Diagonalization
+redata: Electronic Temperature                      =   300.0000 K
+redata: Fix the spin of the system                  =   F
+redata: Max. number of TDED Iter                    =        1
+redata: Number of TDED substeps                     =        3
+redata: Dynamics option                             = Single-point calculation
+mix.SCF: Pulay mixing                            = Pulay
+mix.SCF:    Variant                              = stable
+mix.SCF:    History steps                        = 7
+mix.SCF:    Linear mixing weight                 =     0.250000
+mix.SCF:    Mixing weight                        =     0.250000
+mix.SCF:    SVD condition                        = 0.1000E-07
+redata: Save all siesta data in one NC              =   F
+redata: ***********************************************************************
+
+%block SCF.Mixers
+  Pulay
+%endblock SCF.Mixers
+
+%block SCF.Mixer.Pulay
+  # Mixing method
+  method pulay
+  variant stable
+
+  # Mixing options
+  weight 0.2500
+  weight.linear 0.2500
+  history 7
+%endblock SCF.Mixer.Pulay
+
+DM_history_depth set to one: no extrapolation allowed by default for geometry relaxation
+Size of DM history Fstack: 1
+Total number of electrons: 19964.000000
+Total ionic charge: 19964.000000
+
+* ProcessorY, Blocksize:   32  64
+
+
+* Orbital distribution balance (max,min):   128    64
+
+ Kpoints in:            1 . Kpoints trimmed:            1
+
+siesta: k-grid: Number of k-points = 1
+siesta: k-points from Monkhorst-Pack grid
+siesta: k-cutoff (effective) =    12.500 Ang
+siesta: k-point supercell and displacements
+siesta: k-grid:     1     0     0      0.000
+siesta: k-grid:     0     1     0      0.000
+siesta: k-grid:     0     0     1      0.000
+
+diag: Algorithm                                     = MRRR
+diag: Parallel over k                               =   F
+diag: Use parallel 2D distribution                  =   T
+diag: Parallel block-size                           = 64
+diag: Parallel distribution                         =    16 x    16
+diag: Used triangular part                          = Lower
+diag: Absolute tolerance                            =  0.100E-15
+diag: Orthogonalization factor                      =  0.100E-05
+diag: Memory factor                                 =  1.0000
+diag: Number of calculated states [no_calc / no_u]  = 9985 / 23870
+Using current reciprocal lattice vectors for BandLinesScale
+Beware any cell changes by the end of the run
+Using current reciprocal lattice vectors for BandLinesScale
+Beware any cell changes by the end of the run
+
+superc: Internal auxiliary supercell:     3 x     3 x     1  =       9
+superc: Number of atoms, orbitals, and projectors:  11718 214830 289044
+
+siesta: Constraint (stress):
+   0.0000E+00   0.0000E+00
+   0.1000E+01   0.1000E+01
+   0.1000E+01   0.1000E+01
+
+siesta: Constrain angle gamma (A-B/1-2)
+
+ts: **************************************************************
+ts: Save H and S matrices                           =    F
+ts: Save DM and EDM matrices                        =    F
+ts: Only save the overlap matrix S                  =    F
+ts: **************************************************************
+
+************************ Begin: TS CHECKS AND WARNINGS ************************
+************************ End: TS CHECKS AND WARNINGS **************************
+
+
+                     ====================================
+                        Single-point calculation
+                     ====================================
+
+superc: Internal auxiliary supercell:     3 x     3 x     1  =       9
+superc: Number of atoms, orbitals, and projectors:  11718 214830 289044
+
+outcell: Unit cell vectors (Ang):
+       51.433006    0.000000    0.000000
+       25.716503   44.542290    0.000000
+        0.000000    0.000000   25.000000
+
+outcell: Cell vector modules (Ang)   :   51.433006   51.433006   25.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     60.0000
+outcell: Cell volume (Ang**3)        :  57273.5971
+<dSpData1D:S at geom step 0
+  <sparsity:sparsity for geom step 0
+    nrows_g=23870 nrows=128 sparsity=.0001 nnzs=77634, refcount: 7>
+  <dData1D:(new from dSpData1D) n=77634, refcount: 1>
+refcount: 1>
+new_DM -- step:     1
+Initializing Density Matrix...
+
+Attempting to read DM from file... Failed...
+DM filled with atomic data:
+<dSpData2D:DM initialized from atoms
+  <sparsity:sparsity for geom step 0
+    nrows_g=23870 nrows=128 sparsity=.0001 nnzs=77634, refcount: 8>
+  <dData2D:DM n=77634 m=1, refcount: 1>
+refcount: 1>
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:      82     197
+
+InitMesh: MESH = 270 x 270 x 160 = 11664000
+InitMesh: Mesh cutoff (required, used) =   100.000   101.551 Ry
+New grid distribution [1]: sub = 2
+New grid distribution [2]: sub = 2
+New grid distribution [3]: sub = 2
+Setting up quadratic distribution...
+
+stepf: Fermi-Dirac step function
+
+siesta: Program's energy decomposition (eV):
+siesta: Ebs     =   -675899.641376
+siesta: Eions   =   4171146.816289
+siesta: Ena     =    532134.003263
+siesta: Ekin    =   1571821.573616
+siesta: Enl     =   -591488.207795
+siesta: Eso     =         0.000000
+siesta: Edftu   =         0.000000
+siesta: DEna    =     50395.012205
+siesta: DUscf   =      6707.550298
+siesta: DUext   =         0.000000
+siesta: Ex      =   -655651.294657
+siesta: Ec      =    -42441.800534
+siesta: Exc     =   -698093.095191
+siesta: EbV     =         0.000000
+siesta: eta*DQ  =         0.000000
+siesta: Emadel  =         0.000000
+siesta: Emeta   =         0.000000
+siesta: Emolmec =         0.000000
+siesta: Ekinion =         0.000000
+siesta: Eharris =  -3289254.785214
+siesta: Etot    =  -3299669.979894
+siesta: FreeEng =  -3299669.979894
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1 -3289254.785214 -3299669.979894 -3299669.979894  0.662536 -1.864794 23.009817
+timer: Routine,Calls,Time,% = IterSCF        1      67.307  80.69
+   scf:    2 -3286272.113351 -3300302.998108 -3300303.075302  0.564355 -4.467661 19.098395
+   scf:    3 -3304390.265474 -3304281.465998 -3304281.465998  0.272494 -3.244725  2.868957
+   scf:    4 -3304368.777834 -3304342.895967 -3304342.895967  0.072766 -3.366355  1.798529
+   scf:    5 -3304318.807962 -3304355.024626 -3304355.024626  0.085830 -3.428420  2.066703
+   scf:    6 -3304381.295461 -3304369.961850 -3304369.961850  0.010807 -3.405834  0.726252
+   scf:    7 -3304380.080331 -3304378.570428 -3304378.570428  0.017125 -3.376234  0.633655
+   scf:    8 -3304282.617573 -3304345.422107 -3304345.422107  0.035192 -3.353898  2.279501
+   scf:    9 -3304384.047073 -3304379.899361 -3304379.899361  0.035804 -3.432568  0.167811
+   scf:   10 -3304379.694600 -3304379.863446 -3304379.863446  0.002558 -3.427578  0.274801
+   scf:   11 -3304379.933399 -3304379.926759 -3304379.926759  0.002064 -3.429148  0.045904
+   scf:   12 -3304379.927610 -3304379.928999 -3304379.928999  0.000660 -3.426314  0.024501
+   scf:   13 -3304379.940093 -3304379.935423 -3304379.935423  0.001128 -3.423982  0.019000
+   scf:   14 -3304379.935588 -3304379.936161 -3304379.936161  0.000328 -3.423192  0.021167
+   scf:   15 -3304379.936728 -3304379.936788 -3304379.936788  0.000293 -3.422154  0.010653
+   scf:   16 -3304379.936890 -3304379.936876 -3304379.936876  0.000083 -3.422278  0.005894
+   scf:   17 -3304379.936963 -3304379.936934 -3304379.936934  0.000078 -3.422320  0.002222
+   scf:   18 -3304379.936964 -3304379.936958 -3304379.936958  0.000076 -3.422459  0.002201
+   scf:   19 -3304379.936951 -3304379.936963 -3304379.936963  0.000031 -3.422456  0.002506
+   scf:   20 -3304379.936970 -3304379.936969 -3304379.936969  0.000021 -3.422477  0.000371
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000206487
+max |H_out - H_in|      (eV) :     0.0003712188
+SCF cycle converged after 20 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:      82     197
+
+siesta: E_KS(eV) =         -3304379.9370
+
+siesta: E_KS - E_eggbox =  -3304379.9370
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.021563    0.048945    0.000115
+----------------------------------------
+   Max    0.458596
+   Res    0.192386    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    0.458596    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):      -38.94      -31.96      -24.87       -0.00        0.00       -6.04
+(Free)E + p*V (eV/cell) -3303238.7293
+Target enthalpy (eV/cell) -3304379.9370
+Computing bands...
+
+diag: Algorithm                                     = MRRR
+diag: Parallel over k                               =   F
+diag: Use parallel 2D distribution                  =   T
+diag: Parallel block-size                           = 64
+diag: Parallel distribution                         =    16 x    16
+diag: Used triangular part                          = Lower
+diag: Absolute tolerance                            =  0.100E-15
+diag: Orthogonalization factor                      =  0.100E-05
+diag: Memory factor                                 =  1.0000
+
+siesta: Program's energy decomposition (eV):
+siesta: Ebs     =   -575800.143335
+siesta: Eions   =   4171146.816289
+siesta: Ena     =    532134.003263
+siesta: Ekin    =   1605155.213316
+siesta: Enl     =   -591280.626240
+siesta: Eso     =         0.000000
+siesta: Edftu   =         0.000000
+siesta: DEna    =     23456.042287
+siesta: DUscf   =       666.528302
+siesta: DUext   =         0.000000
+siesta: Ex      =   -660861.108495
+siesta: Ec      =    -42503.173113
+siesta: Exc     =   -703364.281607
+siesta: EbV     =         0.000000
+siesta: eta*DQ  =         0.000000
+siesta: Emadel  =         0.000000
+siesta: Emeta   =         0.000000
+siesta: Emolmec =         0.000000
+siesta: Ekinion =         0.000000
+siesta: Eharris =  -3304379.936970
+siesta: Etot    =  -3304379.936969
+siesta: FreeEng =  -3304379.936969
+
+siesta: Final energy (eV):
+siesta:  Band Struct. = -575800.143335
+siesta:       Kinetic = 1605155.213316
+siesta:       Hartree = 7591390.569154
+siesta:         Edftu =       0.000000
+siesta:       Eso     =       0.000000
+siesta:    Ext. field =       0.000000
+siesta:         Exch. = -660861.108495
+siesta:         Corr. =  -42503.173113
+siesta:     Bulk bias =       0.000000
+siesta:   Exch.-corr. = -703364.281607
+siesta:  Ion-electron =***************
+siesta:       Ion-ion = 5083748.557010
+siesta:       Ekinion =       0.000000
+siesta: D3 dispersion =       0.000000
+siesta:         Total =-3304379.936969
+siesta:         Fermi =      -3.422477
+
+siesta: Atomic forces (eV/Ang):
+siesta:      1   -0.005635   -0.017584    0.455647
+siesta:      2   -0.009305   -0.011500   -0.432902
+siesta:      3   -0.014188    0.012258    0.455644
+siesta:      4   -0.003690    0.012712   -0.432948
+siesta:      5    0.028731   -0.004953    0.384691
+siesta:      6   -0.015639   -0.004576   -0.436471
+siesta:      7    0.024136   -0.022099    0.430596
+siesta:      8   -0.006674   -0.002880   -0.416031
+siesta:      9    0.018594    0.003716    0.455786
+siesta:     10    0.013276   -0.004868   -0.432893
+siesta:     11    0.011489    0.033897    0.430735
+siesta:     12    0.004137   -0.002810   -0.416030
+siesta:     13    0.003633    0.030248    0.387017
+siesta:     14   -0.015217    0.002203   -0.435299
+siesta:     15    0.034831   -0.026485    0.365617
+siesta:     16    0.015465    0.005990   -0.423153
+siesta:     17    0.032027   -0.012485    0.391231
+siesta:     18    0.016713    0.012533   -0.444666
+siesta:     19    0.023765   -0.019225    0.387182
+siesta:     20    0.008602    0.010299   -0.435746
+siesta:     21    0.024397   -0.006926    0.408492
+siesta:     22   -0.007184   -0.011754   -0.416375
+siesta:     23    0.018833    0.013683    0.404386
+siesta:     24   -0.002959   -0.002930   -0.418870
+siesta:     25   -0.009877    0.026921    0.384605
+siesta:     26    0.009557   -0.011773   -0.436587
+siesta:     27   -0.009154    0.037859    0.391418
+siesta:     28   -0.014733    0.009036   -0.445024
+siesta:     29    0.005389    0.044313    0.376798
+siesta:     30   -0.012672   -0.004923   -0.417287
+siesta:     31   -0.004272    0.010156    0.361286
+siesta:     32   -0.005680   -0.017367   -0.424587
+siesta:     33    0.010608   -0.015595    0.376681
+siesta:     34    0.003024    0.001871   -0.446237
+siesta:     35    0.030350   -0.018283    0.373319
+siesta:     36   -0.007040    0.001594   -0.429116
+siesta:     37    0.034535   -0.021584    0.376709
+siesta:     38   -0.001101    0.013838   -0.417384
+siesta:     39    0.036696    0.002970    0.390740
+siesta:     40    0.011907    0.015051   -0.444517
+siesta:     41    0.028044    0.015662    0.386377
+siesta:     42    0.010438    0.007196   -0.455033
+siesta:     43    0.029048    0.028568    0.375853
+siesta:     44    0.017276    0.007274   -0.444399
+siesta:     45    0.026404    0.026854    0.391436
+siesta:     46    0.005603    0.007311   -0.451783
+siesta:     47   -0.001996    0.043616    0.389191
+siesta:     48   -0.008252    0.009397   -0.431136
+siesta:     49    0.002552    0.043590    0.365541
+siesta:     50   -0.014824    0.009403   -0.423562
+siesta:     51    0.005233    0.037010    0.373231
+siesta:     52    0.004195   -0.002099   -0.428768
+siesta:     53   -0.005187    0.000074    0.372416
+siesta:     54   -0.009631   -0.022953   -0.429560
+siesta:     55    0.003051   -0.002072    0.355006
+siesta:     56   -0.010600   -0.018901   -0.423320
+siesta:     57   -0.002299    0.001024    0.384026
+siesta:     58   -0.004147    0.028842   -0.452276
+siesta:     59    0.000661    0.006868    0.371441
+siesta:     60   -0.013124    0.024549   -0.436762
+siesta:     61    0.003471    0.002870    0.372636
+siesta:     62   -0.015884    0.017984   -0.429601
+siesta:     63    0.007006   -0.004373    0.361591
+siesta:     64   -0.016826    0.011035   -0.424770
+siesta:     65    0.020375    0.004604    0.356774
+siesta:     66   -0.009072    0.010591   -0.421161
+siesta:     67    0.031372    0.024491    0.373366
+siesta:     68    0.018494    0.002350   -0.420798
+siesta:     69    0.029891    0.032529    0.384289
+siesta:     70    0.001894    0.010515   -0.427970
+siesta:     71    0.037251    0.034232    0.383326
+siesta:     72    0.023715    0.000536   -0.424742
+siesta:     73    0.019136    0.044610    0.356548
+siesta:     74    0.024939    0.027888   -0.423534
+siesta:     75    0.022437    0.060332    0.343226
+siesta:     76    0.008172    0.011924   -0.439592
+siesta:     77    0.015245    0.032141    0.364324
+siesta:     78   -0.014673    0.008894   -0.451770
+siesta:     79    0.010477    0.020117    0.376757
+siesta:     80    0.000953    0.005395   -0.446494
+siesta:     81   -0.004921   -0.004421    0.371208
+siesta:     82   -0.013374   -0.026342   -0.436747
+siesta:     83    0.006782    0.005939    0.367168
+siesta:     84   -0.007228   -0.016133   -0.428821
+siesta:     85   -0.006064   -0.024046    0.355090
+siesta:     86   -0.014997   -0.029598   -0.429726
+siesta:     87   -0.029019   -0.003497    0.376669
+siesta:     88   -0.012831    0.021063   -0.449427
+siesta:     89   -0.005334    0.003378    0.372982
+siesta:     90   -0.002836    0.020631   -0.439450
+siesta:     91    0.000233   -0.005601    0.367026
+siesta:     92   -0.010593    0.015510   -0.428394
+siesta:     93   -0.000996   -0.002584    0.355041
+siesta:     94   -0.009288    0.017867   -0.423282
+siesta:     95   -0.009966   -0.002242    0.355777
+siesta:     96   -0.016438    0.009479   -0.426532
+siesta:     97    0.007740    0.005204    0.347850
+siesta:     98   -0.002244    0.002588   -0.433117
+siesta:     99    0.029987    0.008182    0.344556
+siesta:    100    0.015423    0.004619   -0.428850
+siesta:    101    0.034289    0.020949    0.351036
+siesta:    102    0.019143    0.002100   -0.421464
+siesta:    103    0.025013    0.023518    0.364607
+siesta:    104    0.016256   -0.014784   -0.417429
+siesta:    105    0.029076    0.022171    0.348230
+siesta:    106    0.016450    0.008762   -0.435370
+siesta:    107    0.014756    0.049140    0.360954
+siesta:    108    0.022406    0.010566   -0.458592
+siesta:    109    0.023589    0.043387    0.384948
+siesta:    110    0.009704    0.002602   -0.455579
+siesta:    111    0.014820    0.015318    0.395855
+siesta:    112   -0.008569    0.010333   -0.447896
+siesta:    113    0.016829    0.002502    0.385977
+siesta:    114   -0.000160   -0.002351   -0.448617
+siesta:    115   -0.001269   -0.004602    0.384076
+siesta:    116   -0.022719   -0.018242   -0.452319
+siesta:    117    0.004433   -0.004856    0.372559
+siesta:    118   -0.012176   -0.009849   -0.439101
+siesta:    119   -0.004773   -0.022075    0.362817
+siesta:    120   -0.023151   -0.024146   -0.432189
+siesta:    121    0.003584   -0.020376    0.356727
+siesta:    122   -0.011833   -0.016319   -0.426077
+siesta:    123   -0.033210    0.018554    0.348482
+siesta:    124   -0.014881    0.007935   -0.435287
+siesta:    125   -0.014950    0.016693    0.366365
+siesta:    126   -0.004035    0.030466   -0.434360
+siesta:    127   -0.015365    0.014921    0.362853
+siesta:    128   -0.007101    0.032664   -0.432139
+siesta:    129   -0.018410    0.015396    0.355354
+siesta:    130   -0.017945    0.026836   -0.429766
+siesta:    131   -0.011313    0.003292    0.356244
+siesta:    132   -0.012595    0.016051   -0.425613
+siesta:    133   -0.004491    0.002859    0.351287
+siesta:    134   -0.006192    0.007797   -0.427920
+siesta:    135    0.011575    0.009383    0.356227
+siesta:    136    0.004596    0.006624   -0.431373
+siesta:    137    0.023027    0.011883    0.351653
+siesta:    138    0.014441    0.003611   -0.431836
+siesta:    139    0.026238    0.013124    0.347559
+siesta:    140    0.020983    0.004131   -0.431688
+siesta:    141    0.014607    0.012209    0.356323
+siesta:    142    0.019807   -0.003721   -0.425620
+siesta:    143    0.020295    0.006629    0.366754
+siesta:    144    0.027002   -0.006272   -0.434768
+siesta:    145    0.011895    0.036445    0.374115
+siesta:    146    0.023990    0.014369   -0.455607
+siesta:    147    0.020583    0.036352    0.401671
+siesta:    148    0.022713    0.000793   -0.445795
+siesta:    149    0.015501    0.026022    0.404399
+siesta:    150   -0.001148   -0.002879   -0.436749
+siesta:    151    0.017557    0.002711    0.403736
+siesta:    152    0.000299   -0.002803   -0.434030
+siesta:    153    0.019946   -0.006963    0.404017
+siesta:    154   -0.003944   -0.011756   -0.440275
+siesta:    155    0.008821   -0.010445    0.385421
+siesta:    156   -0.020388   -0.012893   -0.449237
+siesta:    157    0.016437   -0.022703    0.376663
+siesta:    158   -0.009539   -0.017739   -0.449328
+siesta:    159   -0.008405   -0.023269    0.367212
+siesta:    160   -0.024581   -0.018937   -0.434842
+siesta:    161    0.007370   -0.034314    0.364787
+siesta:    162   -0.020227   -0.008241   -0.417736
+siesta:    163    0.009255   -0.046001    0.384381
+siesta:    164    0.008153   -0.008765   -0.427911
+siesta:    165   -0.050313    0.014057    0.383209
+siesta:    166   -0.009440    0.025550   -0.424685
+siesta:    167   -0.036457    0.014579    0.364651
+siesta:    168    0.003872    0.019481   -0.417204
+siesta:    169   -0.021774    0.010667    0.356973
+siesta:    170   -0.008134    0.018200   -0.426069
+siesta:    171   -0.021843    0.004599    0.347698
+siesta:    172   -0.011681    0.021829   -0.427354
+siesta:    173   -0.022640    0.005291    0.348445
+siesta:    174   -0.017581    0.017370   -0.431511
+siesta:    175   -0.016121    0.009409    0.359499
+siesta:    176   -0.016715    0.014743   -0.433449
+siesta:    177    0.001048    0.009838    0.360354
+siesta:    178   -0.002744    0.014086   -0.431814
+siesta:    179    0.007384    0.009759    0.360950
+siesta:    180    0.004898    0.008191   -0.431058
+siesta:    181    0.014013    0.008712    0.351953
+siesta:    182    0.010190    0.003354   -0.431761
+siesta:    183    0.013951    0.016527    0.347869
+siesta:    184    0.026027   -0.002108   -0.427497
+siesta:    185    0.020746    0.005771    0.362794
+siesta:    186    0.031040   -0.007355   -0.431997
+siesta:    187    0.015773    0.028198    0.376576
+siesta:    188    0.023853    0.001713   -0.449506
+siesta:    189    0.013819    0.030115    0.397490
+siesta:    190    0.021118   -0.000017   -0.445942
+siesta:    191    0.005811    0.022812    0.400299
+siesta:    192    0.003288    0.001970   -0.431222
+siesta:    193    0.006489    0.008297    0.402833
+siesta:    194    0.005691   -0.003275   -0.428050
+siesta:    195    0.021544   -0.004295    0.406123
+siesta:    196    0.008025   -0.016533   -0.429385
+siesta:    197    0.019909   -0.004455    0.401690
+siesta:    198   -0.003068   -0.014439   -0.433365
+siesta:    199    0.016348   -0.022920    0.397306
+siesta:    200   -0.014406   -0.018798   -0.445861
+siesta:    201    0.026215   -0.028399    0.374338
+siesta:    202   -0.001950   -0.023552   -0.455613
+siesta:    203   -0.001238   -0.039339    0.348284
+siesta:    204   -0.000906   -0.016138   -0.434962
+siesta:    205    0.012788   -0.050254    0.383516
+siesta:    206   -0.017809   -0.020362   -0.424635
+siesta:    207    0.009406   -0.035848    0.376197
+siesta:    208   -0.001348   -0.018173   -0.444261
+siesta:    209   -0.018664   -0.018308    0.408576
+siesta:    210   -0.002368    0.012435   -0.416629
+siesta:    211   -0.020228    0.010684    0.404193
+siesta:    212   -0.000980    0.001339   -0.418664
+siesta:    213   -0.037103    0.008615    0.375670
+siesta:    214   -0.016015    0.009091   -0.444064
+siesta:    215   -0.044287    0.012227    0.384603
+siesta:    216   -0.012854   -0.001207   -0.427897
+siesta:    217   -0.035136    0.020196    0.351099
+siesta:    218   -0.016635    0.017737   -0.421079
+siesta:    219   -0.026715    0.016291    0.347322
+siesta:    220   -0.018640    0.017272   -0.431378
+siesta:    221   -0.018974    0.009519    0.351621
+siesta:    222   -0.013773    0.009244   -0.431359
+siesta:    223   -0.014532   -0.007121    0.356918
+siesta:    224   -0.006082    0.003961   -0.432019
+siesta:    225   -0.012501    0.002881    0.367721
+siesta:    226   -0.003297    0.007046   -0.436016
+siesta:    227   -0.006457    0.011969    0.368281
+siesta:    228   -0.004277    0.007057   -0.437469
+siesta:    229    0.001858    0.014906    0.357735
+siesta:    230    0.008111    0.002729   -0.432329
+siesta:    231    0.017920    0.016184    0.349189
+siesta:    232    0.025869    0.005560   -0.432021
+siesta:    233    0.023607    0.005855    0.354672
+siesta:    234    0.033024    0.000411   -0.429512
+siesta:    235    0.003984    0.004122    0.372258
+siesta:    236    0.017361   -0.008777   -0.439165
+siesta:    237    0.001811    0.016446    0.385459
+siesta:    238    0.016378   -0.008719   -0.449796
+siesta:    239   -0.008530    0.017108    0.401261
+siesta:    240    0.011995    0.003760   -0.433205
+siesta:    241   -0.000698    0.019191    0.405022
+siesta:    242    0.007322    0.008514   -0.424811
+siesta:    243    0.008178    0.000092    0.403861
+siesta:    244    0.007991   -0.003679   -0.427038
+siesta:    245    0.017680   -0.009377    0.404809
+siesta:    246    0.003990   -0.008405   -0.424605
+siesta:    247    0.015831   -0.017431    0.400643
+siesta:    248   -0.000256   -0.007760   -0.431507
+siesta:    249    0.021101   -0.033664    0.401462
+siesta:    250   -0.012576   -0.018346   -0.445644
+siesta:    251    0.036109   -0.037972    0.361206
+siesta:    252   -0.004363   -0.022056   -0.458477
+siesta:    253    0.025815   -0.039028    0.356615
+siesta:    254    0.007931   -0.031165   -0.423351
+siesta:    255    0.010735   -0.037563    0.391528
+siesta:    256    0.007356   -0.007701   -0.451427
+siesta:    257   -0.002123   -0.025965    0.404272
+siesta:    258   -0.000825   -0.000190   -0.418265
+siesta:    259   -0.010689    0.027590    0.408655
+siesta:    260    0.012331    0.000916   -0.416618
+siesta:    261   -0.027819    0.013568    0.386833
+siesta:    262   -0.008894    0.010546   -0.455256
+siesta:    263   -0.038401    0.015874    0.373132
+siesta:    264   -0.011310    0.015696   -0.420483
+siesta:    265   -0.022844    0.022681    0.344865
+siesta:    266   -0.011976    0.012038   -0.428752
+siesta:    267   -0.021153    0.015095    0.351764
+siesta:    268   -0.010850    0.011084   -0.431741
+siesta:    269   -0.016096    0.002214    0.361067
+siesta:    270   -0.014628    0.002188   -0.431164
+siesta:    271   -0.008545   -0.010783    0.368104
+siesta:    272   -0.005774   -0.006842   -0.437363
+siesta:    273    0.000742   -0.001397    0.370024
+siesta:    274    0.000882   -0.001613   -0.431049
+siesta:    275    0.010297    0.008814    0.367702
+siesta:    276    0.009804   -0.001328   -0.435835
+siesta:    277    0.015986    0.009604    0.359179
+siesta:    278    0.021445    0.005731   -0.433264
+siesta:    279    0.007909    0.004829    0.356023
+siesta:    280    0.019278   -0.000814   -0.425529
+siesta:    281   -0.007990    0.002613    0.366663
+siesta:    282    0.017981   -0.000046   -0.428502
+siesta:    283   -0.000017    0.004158    0.383768
+siesta:    284    0.024716   -0.005650   -0.452117
+siesta:    285   -0.004024    0.018493    0.403821
+siesta:    286    0.014771    0.004680   -0.440221
+siesta:    287   -0.003601    0.022346    0.405861
+siesta:    288    0.014697    0.017913   -0.429088
+siesta:    289    0.000464    0.008259    0.404336
+siesta:    290    0.003606    0.009702   -0.427512
+siesta:    291   -0.005859   -0.004977    0.404176
+siesta:    292   -0.009211   -0.002581   -0.427257
+siesta:    293   -0.000213   -0.011062    0.402479
+siesta:    294   -0.007807   -0.003482   -0.427537
+siesta:    295    0.011775   -0.028612    0.404506
+siesta:    296   -0.001548   -0.001029   -0.436907
+siesta:    297    0.022941   -0.039730    0.384575
+siesta:    298   -0.002178   -0.009075   -0.455277
+siesta:    299    0.039646   -0.046737    0.343738
+siesta:    300    0.006398   -0.012610   -0.439901
+siesta:    301    0.038683   -0.016922    0.389598
+siesta:    302    0.009676   -0.001043   -0.431315
+siesta:    303   -0.019965    0.027942    0.390671
+siesta:    304   -0.019036    0.000966   -0.444155
+siesta:    305   -0.019474    0.018995    0.356356
+siesta:    306   -0.006265   -0.009721   -0.420982
+siesta:    307   -0.009511    0.007725    0.347905
+siesta:    308   -0.001765   -0.002940   -0.433284
+siesta:    309   -0.012537    0.006154    0.356227
+siesta:    310   -0.007287    0.001152   -0.431387
+siesta:    311   -0.013425   -0.003257    0.360258
+siesta:    312   -0.015802   -0.007314   -0.431663
+siesta:    313    0.001734   -0.011075    0.367893
+siesta:    314   -0.005405   -0.006644   -0.435944
+siesta:    315    0.014776   -0.002285    0.368141
+siesta:    316    0.009184   -0.002544   -0.437766
+siesta:    317    0.008195   -0.006446    0.360609
+siesta:    318    0.013755   -0.006884   -0.432139
+siesta:    319    0.000007    0.000095    0.351420
+siesta:    320    0.005496   -0.002537   -0.427908
+siesta:    321   -0.000789    0.001165    0.355449
+siesta:    322    0.021322   -0.002655   -0.423762
+siesta:    323    0.004000   -0.000923    0.371106
+siesta:    324    0.028053    0.001306   -0.436578
+siesta:    325   -0.006374    0.016108    0.386196
+siesta:    326    0.004364   -0.000069   -0.448898
+siesta:    327   -0.009904    0.019425    0.403883
+siesta:    328    0.002251    0.003228   -0.434086
+siesta:    329   -0.009854    0.005618    0.402503
+siesta:    330    0.000161    0.008667   -0.427341
+siesta:    331   -0.017006   -0.009979    0.404812
+siesta:    332   -0.009650    0.001120   -0.424487
+siesta:    333   -0.015221   -0.016978    0.406504
+siesta:    334   -0.020639    0.002389   -0.429476
+siesta:    335   -0.012399   -0.018331    0.404011
+siesta:    336   -0.005667    0.001502   -0.434097
+siesta:    337    0.003351   -0.024692    0.395831
+siesta:    338    0.014037   -0.001374   -0.447878
+siesta:    339    0.019805   -0.031133    0.364333
+siesta:    340    0.016585    0.005053   -0.451898
+siesta:    341    0.005946   -0.005486    0.355958
+siesta:    342   -0.000601   -0.018802   -0.426467
+siesta:    343   -0.000498   -0.003867    0.351428
+siesta:    344   -0.005602   -0.007061   -0.427971
+siesta:    345   -0.004169   -0.014346    0.359471
+siesta:    346   -0.008385   -0.017519   -0.433286
+siesta:    347    0.013607   -0.009902    0.357120
+siesta:    348   -0.000205   -0.008752   -0.432253
+siesta:    349    0.004101   -0.014580    0.360954
+siesta:    350    0.004278   -0.011954   -0.430969
+siesta:    351   -0.000813   -0.014398    0.355897
+siesta:    352   -0.000408   -0.009377   -0.431051
+siesta:    353    0.005014    0.009855    0.355940
+siesta:    354    0.018582    0.010143   -0.426596
+siesta:    355    0.002178   -0.005129    0.372489
+siesta:    356    0.025701    0.003238   -0.429887
+siesta:    357   -0.019255   -0.002626    0.376337
+siesta:    358   -0.002563   -0.003500   -0.446337
+siesta:    359   -0.022620    0.007996    0.395926
+siesta:    360   -0.007972   -0.010204   -0.448016
+siesta:    361   -0.031289    0.000190    0.404272
+siesta:    362   -0.001245    0.002250   -0.436687
+siesta:    363   -0.026169   -0.006684    0.400471
+siesta:    364   -0.006805    0.004472   -0.431288
+siesta:    365   -0.015301   -0.014352    0.401252
+siesta:    366   -0.010619    0.010380   -0.433123
+siesta:    367   -0.015705   -0.013565    0.404247
+siesta:    368   -0.009786    0.007349   -0.440581
+siesta:    369   -0.009200   -0.015540    0.386589
+siesta:    370   -0.002815    0.004484   -0.448927
+siesta:    371   -0.001204   -0.009213    0.356019
+siesta:    372   -0.011106   -0.016026   -0.425250
+siesta:    373    0.005377   -0.021544    0.348998
+siesta:    374   -0.007920   -0.023762   -0.431552
+siesta:    375    0.000622   -0.019739    0.351721
+siesta:    376   -0.001197   -0.014301   -0.431591
+siesta:    377   -0.004647   -0.027184    0.351851
+siesta:    378   -0.008177   -0.016215   -0.431775
+siesta:    379    0.002004   -0.008426    0.348028
+siesta:    380    0.006059    0.000888   -0.433227
+siesta:    381   -0.006450   -0.006848    0.360944
+siesta:    382    0.018758    0.007682   -0.424434
+siesta:    383   -0.032622   -0.017398    0.372725
+siesta:    384   -0.000505    0.005104   -0.428714
+siesta:    385   -0.038874   -0.002049    0.364144
+siesta:    386   -0.003872   -0.015001   -0.451528
+siesta:    387   -0.051813   -0.001681    0.384941
+siesta:    388   -0.010544    0.005197   -0.455591
+siesta:    389   -0.042718   -0.002564    0.401478
+siesta:    390   -0.014243    0.016377   -0.445613
+siesta:    391   -0.033216   -0.003638    0.397498
+siesta:    392   -0.009800    0.018153   -0.445985
+siesta:    393   -0.014550   -0.006629    0.385425
+siesta:    394   -0.000854    0.022374   -0.449404
+siesta:    395    0.007666   -0.022253    0.347767
+siesta:    396   -0.013149   -0.023764   -0.427578
+siesta:    397   -0.004394   -0.031824    0.347589
+siesta:    398   -0.007354   -0.022683   -0.431518
+siesta:    399   -0.005111   -0.029237    0.344861
+siesta:    400   -0.007253   -0.016673   -0.428827
+siesta:    401   -0.006113   -0.022029    0.356428
+siesta:    402    0.014615    0.002888   -0.421282
+siesta:    403   -0.040817   -0.017832    0.376855
+siesta:    404    0.010698   -0.007503   -0.417564
+siesta:    405   -0.043719   -0.017401    0.365539
+siesta:    406   -0.001978   -0.018433   -0.423208
+siesta:    407   -0.063971   -0.011171    0.343242
+siesta:    408   -0.018291   -0.000687   -0.439517
+siesta:    409   -0.049075   -0.014137    0.361091
+siesta:    410   -0.021039    0.013009   -0.458596
+siesta:    411   -0.037728   -0.009427    0.374334
+siesta:    412   -0.024571    0.014214   -0.455843
+siesta:    413   -0.004618   -0.041532    0.351451
+siesta:    414   -0.009023   -0.018630   -0.421242
+siesta:    415    0.008145   -0.039597    0.373379
+siesta:    416   -0.010143   -0.020710   -0.420752
+siesta:    417   -0.015899   -0.030733    0.390520
+siesta:    418    0.008134   -0.019076   -0.444368
+siesta:    419   -0.027665   -0.021442    0.390967
+siesta:    420    0.000065   -0.018444   -0.444513
+siesta:    421   -0.037368   -0.023058    0.389319
+siesta:    422   -0.006098   -0.009789   -0.431089
+siesta:    423   -0.047735   -0.002571    0.356605
+siesta:    424   -0.036316    0.008175   -0.423235
+siesta:    425    0.001636   -0.033530    0.386734
+siesta:    426   -0.005321   -0.011851   -0.455196
+siesta:    427   -0.026927   -0.012462    0.387316
+siesta:    428    0.001030   -0.010277   -0.435234
+siesta:    429   -0.020873   -0.019903    0.385054
+siesta:    430    0.005912    0.014796   -0.436842
+siesta:    431   -0.037210    0.008469    0.391486
+siesta:    432   -0.010931    0.002111   -0.451355
+siesta:    433   -0.033729   -0.009126    0.430912
+siesta:    434   -0.000605    0.005978   -0.416186
+siesta:    435   -0.009235    0.009793    0.432444
+siesta:    436   -0.003620    0.018201   -0.455484
+siesta:    437    0.014340    0.002112    0.432584
+siesta:    438    0.017981   -0.003975   -0.455403
+siesta:    439    0.005457    0.014641    0.435483
+siesta:    440   -0.027877    0.011435   -0.387149
+siesta:    441   -0.000246   -0.005480    0.415885
+siesta:    442   -0.035508    0.007185   -0.430821
+siesta:    443   -0.003442   -0.014092    0.432186
+siesta:    444   -0.011959   -0.014223   -0.455405
+siesta:    445    0.005664    0.004796    0.415810
+siesta:    446    0.006702   -0.031630   -0.430746
+siesta:    447    0.011266    0.011503    0.436636
+siesta:    448   -0.010138   -0.027496   -0.385313
+siesta:    449    0.017635   -0.003484    0.425228
+siesta:    450   -0.006556    0.008611   -0.361115
+siesta:    451    0.010313    0.008919    0.417269
+siesta:    452   -0.041282    0.016812   -0.376254
+siesta:    453   -0.000793    0.017133    0.444417
+siesta:    454   -0.028228    0.026754   -0.390804
+siesta:    455    0.004906   -0.013821    0.436657
+siesta:    456   -0.018583    0.021480   -0.385209
+siesta:    457    0.003783    0.000761    0.418898
+siesta:    458   -0.020242   -0.009275   -0.404502
+siesta:    459    0.013751    0.000555    0.417157
+siesta:    460   -0.006198   -0.025707   -0.408383
+siesta:    461   -0.013542   -0.003181    0.435664
+siesta:    462    0.005217   -0.030593   -0.387242
+siesta:    463   -0.018875   -0.007508    0.444822
+siesta:    464   -0.005330   -0.034250   -0.391294
+siesta:    465   -0.013797   -0.011295    0.423415
+siesta:    466    0.005332   -0.044201   -0.365291
+siesta:    467    0.022134    0.000077    0.423427
+siesta:    468   -0.000180   -0.003800   -0.355209
+siesta:    469    0.024368   -0.003915    0.428816
+siesta:    470    0.002289    0.004143   -0.372603
+siesta:    471   -0.000677   -0.005658    0.428944
+siesta:    472   -0.034098    0.014785   -0.373343
+siesta:    473   -0.000770    0.017471    0.423858
+siesta:    474   -0.039719    0.018758   -0.365318
+siesta:    475   -0.003731    0.011611    0.430667
+siesta:    476   -0.037231    0.022595   -0.389368
+siesta:    477   -0.010052   -0.000853    0.451031
+siesta:    478   -0.036151   -0.008531   -0.391056
+siesta:    479   -0.014453   -0.011155    0.442936
+siesta:    480   -0.038829   -0.010700   -0.374058
+siesta:    481   -0.010413   -0.004899    0.454722
+siesta:    482   -0.027125   -0.016720   -0.386571
+siesta:    483   -0.018406   -0.002116    0.444441
+siesta:    484   -0.021057   -0.030108   -0.390500
+siesta:    485   -0.011568    0.008040    0.417291
+siesta:    486    0.001374   -0.040372   -0.376445
+siesta:    487    0.002348    0.006627    0.428675
+siesta:    488    0.001189   -0.035424   -0.372978
+siesta:    489   -0.003269   -0.001887    0.446278
+siesta:    490    0.007965   -0.017114   -0.376962
+siesta:    491    0.032931   -0.001045    0.428980
+siesta:    492    0.023504   -0.007055   -0.354923
+siesta:    493    0.018052   -0.001170    0.428602
+siesta:    494   -0.008403   -0.002574   -0.367213
+siesta:    495    0.029197   -0.001453    0.436663
+siesta:    496    0.006004    0.001995   -0.371520
+siesta:    497   -0.004156    0.001508    0.446202
+siesta:    498   -0.022525    0.000517   -0.376837
+siesta:    499    0.000266    0.017368    0.451261
+siesta:    500   -0.035333    0.004218   -0.364275
+siesta:    501   -0.014671   -0.001332    0.439313
+siesta:    502   -0.063948    0.011262   -0.343392
+siesta:    503   -0.036673   -0.008069    0.423935
+siesta:    504   -0.047890    0.006349   -0.356766
+siesta:    505   -0.012113   -0.020152    0.424347
+siesta:    506   -0.047750   -0.015361   -0.382890
+siesta:    507   -0.009648    0.004345    0.428694
+siesta:    508   -0.043249   -0.009842   -0.384455
+siesta:    509   -0.012236   -0.015123    0.420730
+siesta:    510   -0.036792   -0.014773   -0.373189
+siesta:    511   -0.004211    0.012404    0.420926
+siesta:    512   -0.014506   -0.015609   -0.356370
+siesta:    513   -0.000973    0.020631    0.425527
+siesta:    514    0.000578   -0.007824   -0.361507
+siesta:    515   -0.006966    0.023526    0.428977
+siesta:    516   -0.004048   -0.001303   -0.372942
+siesta:    517   -0.015219    0.023126    0.436361
+siesta:    518   -0.006210    0.002787   -0.371716
+siesta:    519   -0.022594    0.018142    0.452075
+siesta:    520    0.000319    0.002486   -0.383705
+siesta:    521    0.019134    0.001521    0.425135
+siesta:    522    0.015784   -0.012773   -0.356198
+siesta:    523    0.032795    0.008421    0.432006
+siesta:    524    0.022285   -0.006352   -0.362930
+siesta:    525    0.015432    0.006185    0.439437
+siesta:    526    0.001825   -0.005855   -0.372651
+siesta:    527    0.027374    0.009948    0.452390
+siesta:    528    0.004693   -0.000793   -0.383943
+siesta:    529    0.002647   -0.001146    0.448960
+siesta:    530   -0.011133   -0.014141   -0.386375
+siesta:    531   -0.004133    0.011799    0.447976
+siesta:    532   -0.020039   -0.005068   -0.395398
+siesta:    533   -0.006917   -0.006768    0.455685
+siesta:    534   -0.050032    0.001118   -0.384966
+siesta:    535   -0.019700   -0.013858    0.458583
+siesta:    536   -0.049539    0.011408   -0.361097
+siesta:    537   -0.015986   -0.009565    0.435729
+siesta:    538   -0.033213   -0.014234   -0.348191
+siesta:    539    0.004630   -0.021628    0.417985
+siesta:    540   -0.033866   -0.010272   -0.364536
+siesta:    541   -0.012054   -0.017090    0.421092
+siesta:    542   -0.034577   -0.019398   -0.350887
+siesta:    543   -0.012104   -0.011757    0.428781
+siesta:    544   -0.022119   -0.021832   -0.344662
+siesta:    545   -0.000552    0.003629    0.432964
+siesta:    546   -0.008998   -0.003483   -0.348189
+siesta:    547    0.000555    0.018153    0.426381
+siesta:    548    0.007498    0.007232   -0.355976
+siesta:    549   -0.010501    0.016681    0.423597
+siesta:    550    0.003158   -0.000352   -0.355444
+siesta:    551   -0.008590    0.017325    0.428294
+siesta:    552    0.004272   -0.002029   -0.367112
+siesta:    553   -0.016352    0.012171    0.439416
+siesta:    554    0.000378    0.005872   -0.372684
+siesta:    555   -0.011409    0.021632    0.449375
+siesta:    556    0.017586    0.023732   -0.376812
+siesta:    557    0.003463   -0.011394    0.428257
+siesta:    558    0.035154   -0.031171   -0.384379
+siesta:    559    0.016571    0.013641    0.418207
+siesta:    560    0.025355   -0.024114   -0.364724
+siesta:    561    0.028859    0.011672    0.435391
+siesta:    562    0.023985   -0.003946   -0.367014
+siesta:    563    0.019772   -0.001617    0.449393
+siesta:    564    0.011600   -0.024939   -0.376810
+siesta:    565    0.021475    0.011502    0.450290
+siesta:    566    0.004719   -0.013018   -0.385580
+siesta:    567    0.011431   -0.001934    0.441001
+siesta:    568   -0.004240   -0.019911   -0.403817
+siesta:    569    0.001377   -0.000867    0.433363
+siesta:    570   -0.012331   -0.013295   -0.404127
+siesta:    571    0.002959   -0.000764    0.436906
+siesta:    572   -0.029509   -0.000637   -0.404485
+siesta:    573   -0.012011   -0.018603    0.446050
+siesta:    574   -0.041569    0.001269   -0.401651
+siesta:    575   -0.025120   -0.014485    0.455760
+siesta:    576   -0.037997    0.008032   -0.374236
+siesta:    577   -0.007180   -0.026097    0.434710
+siesta:    578   -0.015768   -0.014860   -0.366214
+siesta:    579   -0.006748   -0.018840    0.425697
+siesta:    580   -0.018159   -0.006848   -0.356771
+siesta:    581   -0.013900   -0.016658    0.431981
+siesta:    582   -0.025353   -0.015829   -0.347237
+siesta:    583   -0.010908   -0.010585    0.431385
+siesta:    584   -0.021697   -0.015401   -0.351691
+siesta:    585   -0.007988   -0.000061    0.430984
+siesta:    586   -0.012858   -0.005738   -0.356114
+siesta:    587   -0.004733    0.009224    0.428268
+siesta:    588   -0.000695    0.005021   -0.351397
+siesta:    589   -0.007318    0.018797    0.424708
+siesta:    590    0.003132    0.012499   -0.356038
+siesta:    591   -0.013149    0.028695    0.429563
+siesta:    592   -0.004755    0.023164   -0.355578
+siesta:    593   -0.024579    0.022304    0.432166
+siesta:    594   -0.004713    0.020065   -0.363097
+siesta:    595   -0.024619    0.019499    0.435381
+siesta:    596   -0.006331    0.021337   -0.366735
+siesta:    597    0.000180    0.016801    0.435328
+siesta:    598    0.000739    0.037924   -0.347931
+siesta:    599   -0.008931    0.009035    0.417304
+siesta:    600    0.025383    0.007491   -0.408302
+siesta:    601    0.016910   -0.007736    0.442900
+siesta:    602    0.026509   -0.026241   -0.374457
+siesta:    603    0.026329    0.005491    0.424401
+siesta:    604    0.037188   -0.036481   -0.383209
+siesta:    605    0.014478   -0.007840    0.435529
+siesta:    606    0.034638   -0.019247   -0.348437
+siesta:    607    0.020446   -0.009893    0.455475
+siesta:    608    0.011014   -0.037829   -0.374260
+siesta:    609    0.024045    0.003404    0.445188
+siesta:    610    0.012394   -0.025766   -0.397443
+siesta:    611    0.014034   -0.004910    0.432913
+siesta:    612   -0.005549   -0.019102   -0.401502
+siesta:    613    0.010198   -0.014497    0.429434
+siesta:    614   -0.006820   -0.020690   -0.405852
+siesta:    615    0.000347   -0.005680    0.427357
+siesta:    616   -0.009057   -0.001775   -0.402380
+siesta:    617   -0.002803   -0.001696    0.431702
+siesta:    618   -0.023134    0.005782   -0.400584
+siesta:    619   -0.009627   -0.018191    0.445272
+siesta:    620   -0.031940    0.002925   -0.397569
+siesta:    621   -0.012723   -0.020052    0.449391
+siesta:    622   -0.031290    0.000525   -0.376686
+siesta:    623   -0.009328   -0.030263    0.431996
+siesta:    624   -0.016186   -0.014761   -0.362718
+siesta:    625   -0.011389   -0.023512    0.427225
+siesta:    626   -0.020717   -0.004612   -0.347959
+siesta:    627   -0.008768   -0.007374    0.432182
+siesta:    628   -0.014770   -0.007146   -0.352040
+siesta:    629   -0.010138   -0.000822    0.430637
+siesta:    630   -0.012911   -0.001163   -0.361282
+siesta:    631   -0.010632    0.009778    0.432395
+siesta:    632   -0.008502    0.004270   -0.360268
+siesta:    633   -0.004515    0.021844    0.432976
+siesta:    634   -0.000341    0.019258   -0.359417
+siesta:    635   -0.006525    0.024218    0.432209
+siesta:    636    0.006656    0.022671   -0.348535
+siesta:    637   -0.013476    0.021966    0.427151
+siesta:    638    0.007226    0.020625   -0.347873
+siesta:    639   -0.012396    0.016004    0.425421
+siesta:    640    0.001816    0.023875   -0.356778
+siesta:    641   -0.019016    0.005818    0.417575
+siesta:    642    0.004589    0.039265   -0.364492
+siesta:    643   -0.017540    0.021186    0.424511
+siesta:    644    0.013544    0.050174   -0.382968
+siesta:    645   -0.000010    0.000274    0.418463
+siesta:    646    0.023196   -0.010715   -0.404534
+siesta:    647    0.002894   -0.010296    0.450890
+siesta:    648    0.027208   -0.028655   -0.391393
+siesta:    649    0.022462   -0.022918    0.423809
+siesta:    650    0.020540   -0.042286   -0.356822
+siesta:    651    0.020970   -0.007514    0.458152
+siesta:    652    0.014619   -0.050433   -0.361043
+siesta:    653    0.022541    0.002367    0.445928
+siesta:    654    0.018870   -0.034206   -0.401508
+siesta:    655    0.006393   -0.003594    0.431594
+siesta:    656    0.007914   -0.022161   -0.400541
+siesta:    657    0.005409   -0.007116    0.425148
+siesta:    658   -0.000519   -0.020013   -0.405036
+siesta:    659   -0.000471   -0.009427    0.427398
+siesta:    660   -0.004275   -0.006977   -0.404319
+siesta:    661   -0.011105   -0.003005    0.424955
+siesta:    662   -0.016415    0.010001   -0.404869
+siesta:    663   -0.009033   -0.008489    0.432816
+siesta:    664   -0.010435    0.016237   -0.401214
+siesta:    665   -0.000747   -0.018371    0.450006
+siesta:    666   -0.014794    0.006516   -0.385228
+siesta:    667   -0.001154   -0.018966    0.439693
+siesta:    668   -0.005199   -0.000806   -0.372680
+siesta:    669   -0.017265   -0.028574    0.429269
+siesta:    670   -0.017239   -0.017404   -0.354898
+siesta:    671   -0.018115   -0.019371    0.432213
+siesta:    672   -0.023746   -0.006928   -0.348742
+siesta:    673   -0.005687   -0.005605    0.431588
+siesta:    674   -0.014080    0.005299   -0.357787
+siesta:    675   -0.004066    0.007672    0.438052
+siesta:    676   -0.006144    0.012134   -0.368498
+siesta:    677   -0.003787    0.006421    0.436685
+siesta:    678    0.002958    0.011727   -0.367447
+siesta:    679   -0.000052    0.007487    0.431531
+siesta:    680    0.013628    0.008504   -0.357347
+siesta:    681   -0.002073    0.016118    0.431896
+siesta:    682    0.000445    0.021489   -0.351779
+siesta:    683   -0.005555    0.025379    0.432055
+siesta:    684   -0.000772    0.031849   -0.347358
+siesta:    685   -0.007350    0.022598    0.421410
+siesta:    686   -0.000165    0.040182   -0.351453
+siesta:    687    0.006960    0.010922    0.427752
+siesta:    688    0.011336    0.044406   -0.383886
+siesta:    689    0.000155    0.018586    0.443173
+siesta:    690    0.010996    0.036581   -0.374559
+siesta:    691   -0.001071    0.001729    0.418525
+siesta:    692    0.001096    0.023379   -0.404154
+siesta:    693   -0.004285   -0.009215    0.430775
+siesta:    694   -0.005301   -0.042336   -0.389697
+siesta:    695    0.007993   -0.011247    0.439391
+siesta:    696    0.020208   -0.057110   -0.343573
+siesta:    697    0.009222   -0.002199    0.455554
+siesta:    698    0.022711   -0.039885   -0.384786
+siesta:    699    0.001409    0.001264    0.436928
+siesta:    700    0.017689   -0.024160   -0.404515
+siesta:    701    0.007382    0.004287    0.428016
+siesta:    702    0.010534   -0.004952   -0.402723
+siesta:    703    0.006597    0.007203    0.426842
+siesta:    704    0.007060    0.002749   -0.403875
+siesta:    705   -0.009753    0.002054    0.427216
+siesta:    706   -0.006803    0.003838   -0.404145
+siesta:    707   -0.021836   -0.003741    0.429980
+siesta:    708   -0.017151    0.014097   -0.406405
+siesta:    709   -0.012544   -0.010076    0.441301
+siesta:    710   -0.014719    0.013922   -0.404040
+siesta:    711   -0.006613   -0.024166    0.452047
+siesta:    712   -0.003000    0.002048   -0.383641
+siesta:    713   -0.008823   -0.015265    0.428582
+siesta:    714    0.001318    0.008140   -0.366852
+siesta:    715   -0.008691   -0.017657    0.424957
+siesta:    716   -0.008022   -0.004553   -0.356097
+siesta:    717   -0.015978   -0.015134    0.433026
+siesta:    718   -0.015218   -0.008998   -0.359349
+siesta:    719   -0.003552   -0.008762    0.436792
+siesta:    720   -0.012825   -0.004281   -0.367742
+siesta:    721    0.001268   -0.002184    0.431841
+siesta:    722    0.001034   -0.001986   -0.370148
+siesta:    723    0.008437    0.002297    0.438161
+siesta:    724    0.013785    0.002420   -0.368538
+siesta:    725    0.004899    0.013256    0.430618
+siesta:    726    0.005854    0.015318   -0.361382
+siesta:    727   -0.004206    0.014386    0.431115
+siesta:    728   -0.002547    0.025640   -0.351563
+siesta:    729   -0.004919    0.016258    0.428411
+siesta:    730   -0.008445    0.031462   -0.344704
+siesta:    731   -0.007560    0.017218    0.420884
+siesta:    732    0.005224    0.041603   -0.373352
+siesta:    733   -0.004570    0.013312    0.454791
+siesta:    734    0.001991    0.030605   -0.386780
+siesta:    735   -0.006516   -0.010214    0.417196
+siesta:    736   -0.017717    0.023183   -0.408218
+siesta:    737   -0.012371   -0.011125    0.451395
+siesta:    738    0.017577   -0.033087   -0.364410
+siesta:    739   -0.005118   -0.012810    0.448195
+siesta:    740    0.019671   -0.014394   -0.395419
+siesta:    741    0.001025    0.005107    0.433268
+siesta:    742    0.020772    0.001605   -0.404266
+siesta:    743    0.008694    0.019457    0.429532
+siesta:    744    0.022652    0.005115   -0.406216
+siesta:    745    0.004822    0.008653    0.424955
+siesta:    746    0.017976    0.009902   -0.404817
+siesta:    747   -0.007633    0.004289    0.427448
+siesta:    748   -0.000184    0.011250   -0.402379
+siesta:    749   -0.003984   -0.000688    0.433356
+siesta:    750   -0.012136    0.018425   -0.404292
+siesta:    751   -0.002878   -0.004198    0.449127
+siesta:    752   -0.011099    0.013286   -0.386388
+siesta:    753   -0.014880   -0.023755    0.436303
+siesta:    754   -0.001615   -0.004373   -0.371197
+siesta:    755   -0.009208   -0.019718    0.423652
+siesta:    756   -0.000689    0.001260   -0.355421
+siesta:    757   -0.001806   -0.005892    0.428279
+siesta:    758   -0.000322    0.000681   -0.351439
+siesta:    759   -0.000710   -0.015368    0.432352
+siesta:    760    0.001833   -0.010350   -0.360128
+siesta:    761   -0.002477   -0.009366    0.437929
+siesta:    762   -0.004859   -0.013661   -0.368099
+siesta:    763    0.007661    0.002048    0.436212
+siesta:    764    0.009082   -0.007085   -0.367552
+siesta:    765    0.014134    0.010667    0.432663
+siesta:    766    0.009137    0.010108   -0.360580
+siesta:    767    0.003296    0.007552    0.431040
+siesta:    768    0.001523    0.013329   -0.356205
+siesta:    769    0.003297   -0.000155    0.432964
+siesta:    770   -0.002025    0.011478   -0.348417
+siesta:    771    0.011874    0.000404    0.421431
+siesta:    772   -0.007267    0.026159   -0.356607
+siesta:    773    0.007989    0.017011    0.444146
+siesta:    774   -0.014477    0.031589   -0.390332
+siesta:    775   -0.003557    0.004759    0.448955
+siesta:    776    0.017648   -0.000121   -0.386398
+siesta:    777   -0.002811    0.012155    0.441104
+siesta:    778    0.020134    0.006052   -0.403903
+siesta:    779   -0.003446    0.014793    0.432884
+siesta:    780    0.019905    0.005399   -0.401507
+siesta:    781   -0.000216    0.008370    0.431794
+siesta:    782    0.019282    0.019049   -0.400751
+siesta:    783   -0.001290    0.002688    0.436913
+siesta:    784    0.015967    0.028381   -0.404532
+siesta:    785    0.013374    0.003113    0.447741
+siesta:    786    0.003748    0.023833   -0.395174
+siesta:    787    0.004397    0.000292    0.446444
+siesta:    788    0.011442    0.016340   -0.376642
+siesta:    789   -0.014553   -0.020359    0.428716
+siesta:    790    0.004039   -0.004751   -0.372310
+siesta:    791   -0.017487   -0.010555    0.426542
+siesta:    792   -0.011464    0.000386   -0.356261
+siesta:    793    0.008553   -0.004124    0.431191
+siesta:    794    0.013705   -0.005932   -0.356280
+siesta:    795    0.007861   -0.009635    0.430601
+siesta:    796    0.010174   -0.010124   -0.361180
+siesta:    797    0.007058   -0.004163    0.431352
+siesta:    798    0.001834   -0.016320   -0.357674
+siesta:    799    0.020025   -0.001391    0.432741
+siesta:    800    0.014300   -0.003996   -0.359348
+siesta:    801    0.008197    0.000787    0.428203
+siesta:    802    0.003584   -0.001504   -0.351357
+siesta:    803    0.016978   -0.009338    0.426091
+siesta:    804    0.002518   -0.007699   -0.356031
+siesta:    805   -0.018487    0.011076    0.449791
+siesta:    806    0.013008    0.009736   -0.385408
+siesta:    807   -0.010146    0.018544    0.445201
+siesta:    808    0.020647    0.027252   -0.397556
+siesta:    809   -0.007559    0.020643    0.446048
+siesta:    810    0.024291    0.036054   -0.401792
+siesta:    811    0.001690    0.011919    0.455110
+siesta:    812    0.027288    0.043358   -0.384419
+siesta:    813    0.015576   -0.003363    0.451234
+siesta:    814    0.021846    0.032127   -0.364263
+siesta:    815   -0.004936    0.003299    0.428724
+siesta:    816    0.031822    0.019626   -0.372625
+siesta:    817   -0.014870   -0.012439    0.425075
+siesta:    818    0.009639    0.001772   -0.360835
+siesta:    819   -0.003433   -0.005169    0.433162
+siesta:    820    0.006281   -0.006780   -0.348516
+siesta:    821    0.017865   -0.000705    0.431534
+siesta:    822    0.025534   -0.009541   -0.351865
+siesta:    823    0.012764   -0.005917    0.432147
+siesta:    824    0.017366   -0.010907   -0.351902
+siesta:    825    0.024445   -0.004881    0.432097
+siesta:    826    0.016340   -0.015179   -0.348853
+siesta:    827    0.019210    0.001792    0.424941
+siesta:    828    0.008215   -0.003885   -0.356288
+siesta:    829   -0.000126    0.028084    0.455871
+siesta:    830    0.026970    0.027394   -0.374324
+siesta:    831   -0.001002    0.024871    0.458424
+siesta:    832    0.036744    0.035455   -0.361069
+siesta:    833    0.010210    0.015055    0.439573
+siesta:    834    0.042545    0.049787   -0.343488
+siesta:    835    0.016793   -0.007407    0.423541
+siesta:    836    0.036456    0.029312   -0.365252
+siesta:    837    0.001474   -0.013358    0.417159
+siesta:    838    0.035590    0.026111   -0.376221
+siesta:    839   -0.009820   -0.011367    0.421703
+siesta:    840    0.021921   -0.005424   -0.356600
+siesta:    841    0.017391   -0.002041    0.428763
+siesta:    842    0.028350   -0.009625   -0.344996
+siesta:    843    0.022720   -0.004742    0.432083
+siesta:    844    0.029411   -0.011265   -0.347541
+siesta:    845    0.027091   -0.000672    0.427320
+siesta:    846    0.015356   -0.017666   -0.347959
+siesta:    847    0.010304    0.035576    0.423631
+siesta:    848    0.026216    0.039805   -0.356735
+siesta:    849    0.011645    0.001023    0.430637
+siesta:    850    0.038109    0.020886   -0.389514
+siesta:    851    0.016098   -0.010015    0.444474
+siesta:    852    0.032637    0.013594   -0.390863
+siesta:    853    0.012252   -0.017339    0.444234
+siesta:    854    0.034594   -0.002092   -0.390334
+siesta:    855    0.022815   -0.000466    0.421078
+siesta:    856    0.029634   -0.025889   -0.373488
+siesta:    857    0.019998   -0.002391    0.421170
+siesta:    858    0.037723   -0.017661   -0.351272
+siesta:    859    0.003455    0.009987    0.450908
+siesta:    860    0.011233    0.035690   -0.391484
+siesta:    861   -0.015935    0.002194    0.436375
+siesta:    862    0.026674    0.007628   -0.384926
+siesta:    863    0.007671   -0.006504    0.435749
+siesta:    864    0.023902    0.017701   -0.387662
+siesta:    865    0.013158   -0.001646    0.454423
+siesta:    866    0.028788   -0.018182   -0.386457
+siesta:    867   -0.005534    0.003401    0.415659
+siesta:    868    0.024986    0.024133   -0.430771
+siesta:    869   -0.008309   -0.025342   -0.006772
+siesta:    870    0.001132   -0.000485   -0.016040
+siesta:    871    0.000182    0.016150   -0.010347
+siesta:    872    0.020856   -0.028604   -0.002205
+siesta:    873   -0.000211    0.035693   -0.008136
+siesta:    874    0.013721   -0.009605   -0.010426
+siesta:    875    0.029016    0.003642   -0.006785
+siesta:    876   -0.029457   -0.017432   -0.007382
+siesta:    877   -0.001013   -0.022046   -0.007701
+siesta:    878    0.002668   -0.049238   -0.000369
+siesta:    879    0.011868   -0.033652    0.010632
+siesta:    880   -0.016625    0.015058   -0.008092
+siesta:    881   -0.020740   -0.047866   -0.010307
+siesta:    882   -0.046688    0.015059   -0.008710
+siesta:    883    0.001791   -0.055638   -0.007527
+siesta:    884    0.013630    0.030445   -0.002045
+siesta:    885    0.026388    0.024827    0.010563
+siesta:    886   -0.016843    0.043852   -0.000118
+siesta:    887    0.024161    0.042065   -0.002887
+siesta:    888    0.016231   -0.001949   -0.001221
+siesta:    889    0.039295   -0.002434    0.000657
+siesta:    890    0.046193   -0.006443    0.000507
+siesta:    891    0.035181   -0.012611    0.002877
+siesta:    892   -0.003240    0.009365   -0.001433
+siesta:    893    0.017470    0.012829   -0.007839
+siesta:    894   -0.039130   -0.013691   -0.000384
+siesta:    895   -0.024753    0.002721    0.007192
+siesta:    896   -0.026578    0.005357    0.008497
+siesta:    897    0.042669    0.025561    0.000265
+siesta:    898   -0.015074    0.034480    0.001404
+siesta:    899    0.017491    0.038819    0.001583
+siesta:    900   -0.037130    0.044091   -0.006278
+siesta:    901    0.023898   -0.067965   -0.006623
+siesta:    902    0.005767   -0.046046   -0.006338
+siesta:    903    0.024137   -0.037345    0.001533
+siesta:    904    0.023488   -0.045031   -0.003138
+siesta:    905    0.004085   -0.042592    0.001192
+siesta:    906   -0.030261    0.000515    0.011199
+siesta:    907   -0.036157   -0.005186   -0.000905
+siesta:    908   -0.026066   -0.028294    0.004179
+siesta:    909   -0.000456    0.024401    0.010581
+siesta:    910   -0.036236    0.000052   -0.000325
+siesta:    911   -0.026827    0.001150    0.008749
+siesta:    912    0.035093    0.036999   -0.000106
+siesta:    913   -0.001601    0.013088   -0.001329
+siesta:    914    0.035586    0.027018   -0.006068
+siesta:    915   -0.019208    0.055414   -0.004236
+siesta:    916    0.012903    0.040144    0.002800
+siesta:    917    0.000892   -0.000090    0.000696
+siesta:    918    0.016787   -0.016645   -0.000254
+siesta:    919    0.058949   -0.011385   -0.004283
+siesta:    920    0.056734    0.010568   -0.006215
+siesta:    921   -0.006298    0.014999   -0.002175
+siesta:    922   -0.024890    0.009580   -0.003562
+siesta:    923   -0.039213    0.016623    0.002344
+siesta:    924   -0.054926   -0.008856    0.002992
+siesta:    925   -0.020581   -0.059290    0.004145
+siesta:    926   -0.050169    0.018925    0.002242
+siesta:    927    0.000053   -0.001167    0.001889
+siesta:    928   -0.063775   -0.009581    0.006579
+siesta:    929   -0.019340    0.006397    0.009755
+siesta:    930    0.021599    0.045549    0.006909
+siesta:    931    0.008688   -0.015685   -0.001449
+siesta:    932    0.047197    0.051808   -0.006546
+siesta:    933    0.007513    0.021465   -0.000251
+siesta:    934    0.034094    0.037859    0.000197
+siesta:    935   -0.037583    0.050321    0.003920
+siesta:    936    0.010079   -0.053079    0.002164
+siesta:    937    0.016316   -0.050596    0.000358
+siesta:    938    0.028739   -0.034003    0.003382
+siesta:    939    0.052643   -0.043495   -0.001363
+siesta:    940    0.038331   -0.040067   -0.000226
+siesta:    941    0.006082   -0.019893    0.000480
+siesta:    942   -0.020908   -0.009959    0.008589
+siesta:    943   -0.025526   -0.015358    0.003925
+siesta:    944   -0.015310   -0.061183    0.001193
+siesta:    945   -0.052747    0.011059    0.000561
+siesta:    946    0.000764   -0.000363   -0.000324
+siesta:    947   -0.055548   -0.005505    0.005110
+siesta:    948   -0.037069   -0.006316    0.006093
+siesta:    949    0.014820    0.034125    0.006418
+siesta:    950   -0.000289    0.006788    0.004130
+siesta:    951    0.004882    0.012916    0.002054
+siesta:    952    0.030439    0.062672    0.001322
+siesta:    953    0.002894   -0.000091    0.000550
+siesta:    954    0.042696    0.032102    0.001870
+siesta:    955   -0.009507    0.036245    0.004070
+siesta:    956    0.005354   -0.022910   -0.008509
+siesta:    957    0.031737   -0.028249   -0.000314
+siesta:    958    0.037167   -0.009066    0.003737
+siesta:    959    0.062810    0.008284    0.003402
+siesta:    960    0.060457    0.014469    0.001051
+siesta:    961    0.007341    0.017912    0.000926
+siesta:    962    0.011050   -0.013708   -0.004389
+siesta:    963    0.022697   -0.050388   -0.001352
+siesta:    964    0.023417   -0.033467    0.002384
+siesta:    965    0.017259   -0.023246   -0.001445
+siesta:    966    0.010993   -0.016405    0.000948
+siesta:    967   -0.043120   -0.009112    0.003300
+siesta:    968   -0.021527   -0.006083   -0.000034
+siesta:    969   -0.069118   -0.004857    0.001133
+siesta:    970   -0.025925   -0.010040   -0.000907
+siesta:    971    0.023738    0.012849    0.004275
+siesta:    972    0.015026    0.017632   -0.000606
+siesta:    973   -0.009585   -0.026937    0.001229
+siesta:    974    0.004603    0.027751   -0.000706
+siesta:    975    0.023427    0.052329    0.004677
+siesta:    976    0.002700    0.000393    0.001724
+siesta:    977    0.024013   -0.013192    0.010361
+siesta:    978    0.007465    0.039133   -0.000152
+siesta:    979    0.037047    0.033764   -0.008601
+siesta:    980   -0.014125   -0.007985   -0.010372
+siesta:    981   -0.014587    0.022658   -0.006842
+siesta:    982    0.013452   -0.048655   -0.008310
+siesta:    983   -0.020261    0.009274   -0.008232
+siesta:    984    0.024332   -0.030753   -0.000770
+siesta:    985    0.036895   -0.044538    0.003397
+siesta:    986    0.027470   -0.014714    0.003866
+siesta:    987    0.010621    0.026636   -0.001329
+siesta:    988    0.001362    0.014929   -0.000321
+siesta:    989    0.024879   -0.015656    0.006551
+siesta:    990    0.010948   -0.010453   -0.000053
+siesta:    991   -0.016640   -0.003853   -0.004245
+siesta:    992   -0.061420   -0.025216   -0.001427
+siesta:    993   -0.034978   -0.044872   -0.004075
+siesta:    994   -0.069290    0.014880   -0.007017
+siesta:    995   -0.013254   -0.004542    0.001823
+siesta:    996    0.028139    0.002296    0.001186
+siesta:    997    0.019070    0.017004    0.000545
+siesta:    998    0.007143   -0.023339    0.000718
+siesta:    999    0.001661   -0.029927    0.004021
+siesta:   1000    0.012497    0.035586    0.006267
+siesta:   1001    0.021949    0.061215    0.006925
+siesta:   1002    0.019577    0.032744   -0.000524
+siesta:   1003    0.017189    0.022670    0.007095
+siesta:   1004   -0.046033    0.028067   -0.007912
+siesta:   1005    0.052850    0.001943   -0.010241
+siesta:   1006   -0.007516   -0.007434   -0.001545
+siesta:   1007    0.017735   -0.027388    0.011353
+siesta:   1008    0.008529   -0.042986    0.002521
+siesta:   1009    0.020348   -0.013862    0.009028
+siesta:   1010    0.016106    0.036134    0.002403
+siesta:   1011   -0.001572    0.028707    0.006727
+siesta:   1012   -0.025203   -0.015283    0.006518
+siesta:   1013   -0.053720    0.005007   -0.001517
+siesta:   1014   -0.052327   -0.013561   -0.000116
+siesta:   1015   -0.017919   -0.054929   -0.006105
+siesta:   1016   -0.043665    0.016527   -0.005984
+siesta:   1017    0.010566    0.013144   -0.001553
+siesta:   1018   -0.003559   -0.004678    0.004604
+siesta:   1019   -0.022644    0.004163   -0.000395
+siesta:   1020   -0.021636    0.007212    0.000545
+siesta:   1021    0.009212   -0.021698   -0.000475
+siesta:   1022    0.023569   -0.030290    0.006034
+siesta:   1023    0.017048    0.013673    0.009819
+siesta:   1024    0.014247    0.023210    0.008792
+siesta:   1025    0.018936    0.020962    0.008606
+siesta:   1026   -0.008144    0.036151    0.003049
+siesta:   1027    0.033600    0.024007    0.001124
+siesta:   1028    0.006659   -0.027197   -0.004142
+siesta:   1029    0.014380    0.012880    0.000569
+siesta:   1030    0.029716    0.043947   -0.001241
+siesta:   1031   -0.013724   -0.006189   -0.000796
+siesta:   1032   -0.038280   -0.003861    0.002262
+siesta:   1033   -0.018009    0.004453    0.000793
+siesta:   1034    0.016543   -0.003855   -0.002669
+siesta:   1035   -0.043128   -0.003499    0.000659
+siesta:   1036   -0.007082   -0.010056   -0.001697
+siesta:   1037   -0.048443   -0.003500    0.006530
+siesta:   1038   -0.035491   -0.003755    0.006064
+siesta:   1039   -0.024855    0.013319    0.004688
+siesta:   1040   -0.017592    0.022982    0.001307
+siesta:   1041    0.006999   -0.000494    0.004551
+siesta:   1042    0.030932   -0.040996    0.007091
+siesta:   1043    0.017243   -0.050467   -0.000520
+siesta:   1044   -0.009084   -0.013143   -0.002595
+siesta:   1045    0.015332    0.052536    0.000099
+siesta:   1046    0.005543    0.015364   -0.004358
+siesta:   1047   -0.026365   -0.004116   -0.001576
+siesta:   1048    0.001905    0.023183    0.008692
+siesta:   1049    0.020460    0.015992   -0.003675
+siesta:   1050   -0.049923   -0.001259   -0.002922
+siesta:   1051   -0.019297   -0.031666    0.000777
+siesta:   1052   -0.051093    0.012014   -0.000006
+siesta:   1053    0.004392   -0.022643    0.010051
+siesta:   1054    0.023991   -0.029814    0.006413
+siesta:   1055    0.022584   -0.018190   -0.000925
+siesta:   1056    0.010777   -0.009833    0.000876
+siesta:   1057   -0.015123    0.003678   -0.001547
+siesta:   1058    0.008175    0.066365   -0.001220
+siesta:   1059   -0.018289   -0.002844    0.001055
+siesta:   1060    0.000198    0.030502    0.004021
+siesta:   1061    0.033952    0.025939    0.002353
+siesta:   1062   -0.037811    0.016888    0.001205
+siesta:   1063   -0.026139   -0.036957   -0.000065
+siesta:   1064   -0.042820    0.024416    0.000295
+siesta:   1065    0.013046   -0.026665    0.008501
+siesta:   1066    0.042255   -0.050514    0.006696
+siesta:   1067    0.033631   -0.048847    0.004967
+siesta:   1068    0.039791   -0.058970    0.001010
+siesta:   1069   -0.041352    0.044871    0.000549
+siesta:   1070    0.020263    0.051937    0.003163
+siesta:   1071    0.015380    0.027098    0.011033
+siesta:   1072   -0.025772   -0.025392    0.002961
+siesta:   1073   -0.031795    0.009182    0.009977
+siesta:   1074    0.010486   -0.028056    0.008360
+siesta:   1075    0.018871   -0.033268   -0.000293
+siesta:   1076   -0.000112   -0.000406    0.001825
+siesta:   1077    0.015763    0.034347   -0.000728
+siesta:   1078    0.009188   -0.004181   -0.001510
+siesta:   1079    0.023106    0.008571   -0.008287
+siesta:   1080   -0.032577   -0.003316   -0.001715
+siesta:   1081    0.013556   -0.024075    0.006582
+siesta:   1082   -0.020604   -0.012908    0.010495
+siesta:   1083   -0.029105    0.044744   -0.010606
+siesta:   1084    0.031158   -0.019597   -0.007676
+siesta:   1085    0.048213    0.028351   -0.007781
+siesta:   1086   -0.014358    0.008377    0.009622
+siesta:   1087    0.000034   -0.001035    0.016550
+siesta:   1088    0.026588   -0.005609    0.007608
+siesta:   1089    0.020458   -0.009528    0.006830
+siesta:   1090    0.030778    0.015752    0.008317
+siesta:   1091   -0.016847   -0.022796    0.007517
+siesta:   1092    0.000882   -0.016951    0.009622
+siesta:   1093   -0.031169    0.018151    0.008475
+siesta:   1094    0.015442   -0.031808    0.002855
+siesta:   1095   -0.049718    0.000388    0.002672
+siesta:   1096   -0.029326    0.037563   -0.001199
+siesta:   1097   -0.033738   -0.009529   -0.010937
+siesta:   1098   -0.033627    0.003558    0.002384
+siesta:   1099    0.048213   -0.030753    0.008037
+siesta:   1100    0.010028    0.047781    0.007123
+siesta:   1101    0.052032   -0.005468    0.010959
+siesta:   1102   -0.004748    0.021109    0.006986
+siesta:   1103    0.024444   -0.026535   -0.011177
+siesta:   1104    0.042192   -0.027191   -0.000790
+siesta:   1105   -0.019546    0.054012    0.006420
+siesta:   1106   -0.041002    0.005089    0.000271
+siesta:   1107   -0.022618    0.031314    0.000048
+siesta:   1108   -0.042984   -0.025286   -0.001671
+siesta:   1109    0.009138    0.026180   -0.008966
+siesta:   1110    0.009870    0.023170   -0.006541
+siesta:   1111    0.031859    0.026980   -0.000207
+siesta:   1112   -0.021584   -0.009184    0.007225
+siesta:   1113   -0.007042    0.006681    0.001733
+siesta:   1114   -0.007253   -0.036191   -0.003028
+siesta:   1115   -0.017362   -0.042947   -0.000902
+siesta:   1116   -0.018000   -0.035511    0.000429
+siesta:   1117   -0.005325   -0.014222    0.001185
+siesta:   1118   -0.041091    0.008432   -0.002518
+siesta:   1119   -0.038808    0.043601    0.004087
+siesta:   1120   -0.041553   -0.017389    0.005850
+siesta:   1121   -0.010466    0.008592    0.001343
+siesta:   1122   -0.051064   -0.012403    0.000344
+siesta:   1123    0.011883    0.023642   -0.007798
+siesta:   1124    0.017878    0.031605    0.001102
+siesta:   1125   -0.021224    0.012735   -0.010825
+siesta:   1126    0.036811    0.008062   -0.005059
+siesta:   1127    0.023309    0.030435    0.000919
+siesta:   1128    0.015629    0.027435   -0.011371
+siesta:   1129    0.033935   -0.026142   -0.001536
+siesta:   1130    0.026054   -0.042886    0.002774
+siesta:   1131    0.019677   -0.038103    0.000556
+siesta:   1132    0.037727   -0.028849    0.005776
+siesta:   1133    0.046158   -0.054139    0.006809
+siesta:   1134   -0.023383    0.058642   -0.002849
+siesta:   1135   -0.050781   -0.011648   -0.000799
+siesta:   1136   -0.023844    0.004047   -0.000224
+siesta:   1137   -0.068818   -0.014747    0.007092
+siesta:   1138    0.009477   -0.015761    0.000523
+siesta:   1139   -0.049397    0.003437   -0.006013
+siesta:   1140    0.003306    0.021238   -0.010990
+siesta:   1141    0.041372    0.048592   -0.007065
+siesta:   1142    0.000207   -0.000390   -0.002233
+siesta:   1143    0.008793    0.053241   -0.003161
+siesta:   1144    0.063554   -0.010448   -0.002328
+siesta:   1145    0.035308    0.043391   -0.004005
+siesta:   1146    0.005209    0.042045   -0.001436
+siesta:   1147    0.004175    0.026323    0.005284
+siesta:   1148   -0.010476    0.012751    0.002417
+siesta:   1149   -0.037572   -0.044550    0.006408
+siesta:   1150   -0.020836   -0.054680    0.004490
+siesta:   1151    0.004499   -0.022435    0.000366
+siesta:   1152   -0.000681   -0.000347   -0.000258
+siesta:   1153    0.016572   -0.016419    0.007517
+siesta:   1154   -0.025971    0.026258   -0.004799
+siesta:   1155   -0.048732   -0.019922   -0.002638
+siesta:   1156   -0.000509   -0.002538    0.000569
+siesta:   1157   -0.069822    0.004806   -0.001116
+siesta:   1158   -0.013183    0.002213   -0.002934
+siesta:   1159   -0.004441    0.002832   -0.003908
+siesta:   1160   -0.035921    0.003746   -0.005145
+siesta:   1161    0.022904    0.027769   -0.005924
+siesta:   1162    0.032810    0.046749   -0.004558
+siesta:   1163    0.000387   -0.000272   -0.000099
+siesta:   1164    0.016465    0.050400   -0.000669
+siesta:   1165    0.061242   -0.016353   -0.000961
+siesta:   1166    0.026956    0.014831   -0.004490
+siesta:   1167    0.019141    0.013329   -0.008751
+siesta:   1168    0.013886   -0.014381   -0.001336
+siesta:   1169    0.016660   -0.054019    0.000800
+siesta:   1170    0.010492   -0.068285    0.000539
+siesta:   1171    0.014708   -0.041638   -0.002051
+siesta:   1172    0.034831   -0.039864   -0.000641
+siesta:   1173    0.042113   -0.035297   -0.002971
+siesta:   1174    0.013570    0.007420    0.009535
+siesta:   1175   -0.047785   -0.014747    0.007504
+siesta:   1176   -0.038813    0.013172   -0.000031
+siesta:   1177   -0.000693   -0.026742   -0.010644
+siesta:   1178   -0.000794   -0.001422   -0.002039
+siesta:   1179   -0.055913    0.005813   -0.005103
+siesta:   1180   -0.026452    0.009267    0.001847
+siesta:   1181    0.027175   -0.005352   -0.001245
+siesta:   1182   -0.023596   -0.004363   -0.000760
+siesta:   1183   -0.024692   -0.013372   -0.005680
+siesta:   1184    0.022131    0.016760    0.001683
+siesta:   1185    0.037069    0.057013   -0.000907
+siesta:   1186    0.014724    0.015647   -0.000251
+siesta:   1187    0.030434    0.032938   -0.002531
+siesta:   1188    0.009110   -0.018495   -0.001274
+siesta:   1189    0.012276   -0.026094    0.002279
+siesta:   1190    0.017327   -0.037538   -0.002084
+siesta:   1191    0.031219   -0.044886    0.000272
+siesta:   1192    0.005883   -0.016758    0.005110
+siesta:   1193   -0.018715    0.002775   -0.001657
+siesta:   1194   -0.041926   -0.044315   -0.000712
+siesta:   1195   -0.038150   -0.048470   -0.003815
+siesta:   1196   -0.009500   -0.037134   -0.004111
+siesta:   1197    0.008692   -0.041103   -0.000265
+siesta:   1198   -0.000322    0.054558    0.008097
+siesta:   1199   -0.027958   -0.002992   -0.006801
+siesta:   1200   -0.036739   -0.000577    0.000806
+siesta:   1201   -0.064299    0.010834   -0.007126
+siesta:   1202   -0.037531    0.005961   -0.006101
+siesta:   1203    0.024044   -0.015762   -0.005476
+siesta:   1204    0.017168   -0.018685   -0.000246
+siesta:   1205   -0.023627   -0.007420   -0.000094
+siesta:   1206   -0.016953   -0.022582   -0.001108
+siesta:   1207    0.010718    0.008874   -0.002629
+siesta:   1208    0.021118    0.066891    0.006952
+siesta:   1209    0.055848    0.009150    0.004358
+siesta:   1210    0.052801    0.041085    0.001127
+siesta:   1211    0.012571    0.012841    0.005037
+siesta:   1212    0.002978   -0.015516    0.000566
+siesta:   1213    0.000537   -0.028226   -0.007650
+siesta:   1214   -0.013412    0.006423    0.000877
+siesta:   1215   -0.027778    0.003979    0.002194
+siesta:   1216    0.000010   -0.032170   -0.004448
+siesta:   1217    0.020749   -0.054278   -0.003910
+siesta:   1218    0.015052   -0.035367    0.000558
+siesta:   1219    0.002498    0.022190    0.007521
+siesta:   1220    0.035088   -0.036367    0.007538
+siesta:   1221   -0.011646    0.024511    0.007584
+siesta:   1222   -0.027355   -0.005664   -0.008670
+siesta:   1223   -0.027881   -0.001196   -0.007804
+siesta:   1224   -0.019626   -0.007968   -0.010688
+siesta:   1225    0.015533   -0.036395   -0.005028
+siesta:   1226    0.013484   -0.019063   -0.000363
+siesta:   1227    0.003779    0.022838   -0.000235
+siesta:   1228    0.006675    0.020652   -0.000521
+siesta:   1229    0.005727   -0.000251   -0.004324
+siesta:   1230   -0.015427   -0.003335    0.000835
+siesta:   1231    0.006088    0.046470    0.005898
+siesta:   1232    0.057654   -0.012459    0.006856
+siesta:   1233    0.037358    0.037504    0.000903
+siesta:   1234    0.021653    0.048351    0.000223
+siesta:   1235    0.025886    0.014416   -0.007266
+siesta:   1236   -0.024099    0.014847   -0.007182
+siesta:   1237   -0.038734    0.003958   -0.001968
+siesta:   1238    0.001828   -0.023578   -0.008395
+siesta:   1239    0.033286   -0.028178   -0.001223
+siesta:   1240    0.014859   -0.029085   -0.011344
+siesta:   1241    0.011014    0.001974    0.001785
+siesta:   1242   -0.028757   -0.044932    0.011067
+siesta:   1243    0.034147   -0.040750    0.000520
+siesta:   1244    0.020187   -0.047144   -0.006119
+siesta:   1245   -0.002411   -0.006450   -0.003781
+siesta:   1246   -0.012309    0.026544   -0.000932
+siesta:   1247   -0.000266    0.028804   -0.005105
+siesta:   1248    0.021685    0.028458   -0.005036
+siesta:   1249    0.028036    0.039248   -0.005917
+siesta:   1250    0.013963    0.001613    0.001204
+siesta:   1251    0.024801    0.035798    0.000608
+siesta:   1252   -0.004529   -0.016298    0.002628
+siesta:   1253    0.005845    0.018107   -0.001658
+siesta:   1254    0.022559    0.030919   -0.001889
+siesta:   1255    0.012207    0.008145    0.000620
+siesta:   1256   -0.053053   -0.004760   -0.000162
+siesta:   1257   -0.017648   -0.005739   -0.001415
+siesta:   1258    0.019567   -0.018698    0.004663
+siesta:   1259   -0.037758   -0.017180   -0.001320
+siesta:   1260   -0.026605    0.024985   -0.002444
+siesta:   1261    0.005594    0.015360    0.000919
+siesta:   1262    0.003429   -0.013761   -0.002927
+siesta:   1263    0.004562   -0.029639    0.001780
+siesta:   1264    0.012953   -0.036892   -0.005830
+siesta:   1265    0.016917   -0.015412   -0.011377
+siesta:   1266    0.014043    0.049493    0.000615
+siesta:   1267    0.037516    0.000776    0.000482
+siesta:   1268    0.023700    0.042865    0.002722
+siesta:   1269   -0.024569   -0.009798    0.004983
+siesta:   1270   -0.020916    0.009216   -0.008189
+siesta:   1271    0.016816    0.020901    0.002512
+siesta:   1272   -0.016104    0.002689    0.004688
+siesta:   1273   -0.053170    0.013324    0.001027
+siesta:   1274    0.016283    0.001175    0.002475
+siesta:   1275    0.030288   -0.064695   -0.001031
+siesta:   1276    0.023919   -0.053733   -0.004771
+siesta:   1277    0.023398   -0.061730   -0.007624
+siesta:   1278    0.014700   -0.024305   -0.007940
+siesta:   1279    0.000085    0.048912   -0.000399
+siesta:   1280    0.045084    0.003664   -0.001195
+siesta:   1281    0.003293    0.041406   -0.001652
+siesta:   1282   -0.039106   -0.016765   -0.001234
+siesta:   1283   -0.026281    0.014230   -0.004455
+siesta:   1284    0.011212    0.014737   -0.001682
+siesta:   1285   -0.060899    0.025473    0.001128
+siesta:   1286    0.000427   -0.000019   -0.001912
+siesta:   1287    0.019286   -0.032508    0.000926
+siesta:   1288    0.018571   -0.023760   -0.008625
+siesta:   1289    0.008254    0.032857   -0.010647
+siesta:   1290    0.034565    0.009732   -0.002725
+siesta:   1291   -0.030774   -0.000914   -0.010383
+siesta:   1292   -0.055379    0.008497   -0.003787
+siesta:   1293   -0.016634    0.058568   -0.000601
+siesta:   1294    0.021387    0.011286   -0.010663
+siesta:   1295    0.014145   -0.023741   -0.006693
+siesta:   1296    0.019493    0.026815    0.002758
+siesta:   1297   -0.018730   -0.014946    0.007736
+siesta:   1298   -0.000814   -0.010618    0.001342
+siesta:   1299   -0.036357    0.004431    0.001095
+siesta:   1300   -0.047656   -0.027200    0.007886
+siesta:   1301    0.001463   -0.036757    0.008934
+siesta:   1302   -0.023221    0.047459    0.011008
+siesta: ----------------------------------------
+siesta:    Tot   -0.021563    0.048945    0.000115
+
+siesta: Stress tensor (static) (eV/Ang**3):
+siesta:    -0.024304   -0.003771    0.000000
+siesta:    -0.003771   -0.019950   -0.000000
+siesta:     0.000000   -0.000000   -0.015523
+
+siesta: Constrained stress tensor (static) (eV/Ang**3):
+siesta:    -0.022127    0.000000    0.000000
+siesta:     0.000000   -0.022127    0.000000
+siesta:     0.000000    0.000000    0.000000
+
+siesta: Cell volume =      57273.597088 Ang**3
+
+siesta: Pressure (static):
+siesta:                Solid            Molecule  Units
+siesta:           0.00021702          0.00016853  Ry/Bohr**3
+siesta:           0.01992555          0.01547383  eV/Ang**3
+siesta:          31.92424422         24.79181162  kBar
+(Free)E+ p_basis*V_orbitals  =    -3303353.240500
+(Free)Eharris+ p_basis*V_orbitals  =    -3303353.240502
+
+siesta: Electric dipole (a.u.)  =    0.000000    0.000000   -0.000048
+siesta: Electric dipole (Debye) =    0.000000    0.000000   -0.000122
+
+dhscf: Vacuum level (max, mean) =    0.284344    0.247462 eV
+
+cite: Please indicate the Siesta version in published work: unreleased 21e88d34b (2025-02-04)
+cite: This calculation has made use of features in the following articles
+cite: which we encourage you to cite in published work.
+cite: (Please see "mote2.bib" for a BibTeX file.)
+        Primary SIESTA paper
+          DOI: www.doi.org/10.1088/0953-8984/14/11/302
+        PSML pseudopotential format
+          DOI: www.doi.org/10.1016/j.cpc.2018.02.011
+
+
+>> End of run:   3-NOV-2026  18:58:06
+Job completed

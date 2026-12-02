@@ -1,0 +1,79 @@
+SystemName      mote2
+SystemLabel     mote2
+NumberOfSpecies	        2
+NumberOfAtoms           4326
+%block ChemicalSpeciesLabel
+  1 52 Te 
+  2  42 Mo
+%endblock ChemicalSpeciesLabel
+
+LatticeConstant     93.7518157959       Ang
+%block LatticeVectors
+  1.0 0.0 0.0 
+  0.5   0.8660254037844386 0.0
+0.0 0.0  0.2666615018361416
+%endblock LatticeVectors
+
+#SPIN spin-orbit 
+PAO.BasisSize   DZP
+Mesh.Cutoff   100.0 Ry
+SCF.FreeE.Tolerance 1e-5 eV
+XC.functional          GGA
+XC.authors             PBE
+MaxSCFIterations   200
+SCF.MustConverge   .false.
+
+
+
+NumberOfEigenStates  33166
+Diag.Algorithm   ELPA     # was MRRR; same result, faster
+SCF.Mixer.History 7
+
+
+ForceAuxCell .true.
+SaveHS    .true.  
+COOP.Write   .false.
+
+
+WFS.Write.For.Bands .false.
+WFS.Band.Min  33066
+WFS.Band.Max  33166
+
+WriteDenchar   .false.
+
+
+
+SaveRho .true.
+SaveElectrostaticPotential .true.
+SaveTotalPotential .true.
+
+
+
+#MD.TypeOfRun       CG  
+#MD.VariableCell    .true.
+#MD.NumCGsteps      100
+#MD.MaxForceTol     0.001 eV/Ang
+#MD.MaxStressTol    1e-3 GPa
+
+
+AtomicCoordinatesFormat          ScaledByLatticeVectors
+%include pos_mote2.fdf
+
+%block kgrid_Monkhorst_Pack
+   1  0  0  0.0
+   0  1  0  0.0
+   0  0  1  0.0
+%endblock kgrid_Monkhorst_Pack
+
+
+
+%block Geometry.Constraints
+cell-angle gamma
+stress 3 4 5 6 
+%endblock Geometry.Constraints
+
+
+
+#WriteDenchar   .true.
+
+DM.UseSaveDM   .true.

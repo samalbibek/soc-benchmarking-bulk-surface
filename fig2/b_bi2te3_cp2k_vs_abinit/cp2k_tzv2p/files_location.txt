@@ -1,0 +1,2 @@
+The CP2K TZV2P files used in this panel are not duplicated here.
+They are in:   ../../a_bi2te3_cp2k_basis/tzv2p/   (cp2k.inp, cp2k.out, bandstructure_SCF_and_G0W0_plus_SOC)

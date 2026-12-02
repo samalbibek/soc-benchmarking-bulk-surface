@@ -1,0 +1,103 @@
+# Bulk Bi2Te3 : plotting a path in kspace
+
+ndtset 2
+
+#Add SOC
+nspinor 2
+so_psp 2*2
+
+
+#Definition of the unit cell
+#Use Experimental parameters for this test
+
+acell  5.9362 5.9362 5.9362  Angstrom
+rprim  0.0   0.5   0.5        
+       0.5   0.0   0.5        
+       0.5   0.5   0.0        
+
+
+#Cell is not primitive
+chkprim     0
+chksymbreak 0
+chksymtnons 0  # harmless for GS and DFPT
+
+#Definition of the atom types
+ntypat 2        # There are two types atoms, Bi and Te
+znucl  82 16
+
+#Path to the pseudos
+pseudos "pb.hgh,s.hgh"
+
+#Definition of the atoms
+natom 2
+typat 1 2
+
+xred
+  
+ 0.00   0.00   0.00
+ 0.50   0.50   0.50
+#Definition of the planewave basis set
+ecut     150.0          # Maximal kinetic energy cut-off, in Hartree
+
+#Definition of the SCF procedure
+nstep    200       # Maximal number of SCF cycles
+
+diemac   12.0       # Although this is not mandatory, it is worth to
+diemix   0.7        # precondition the SCF cycle.
+
+ #Dataset 1: Usual SCF calcualtion
+ 
+#Definition of the k-point grid
+kptopt1  1         # Option for the automatic generation of k points, taking
+                  # into account the symmetry
+
+ngkpt1   16 16 16     # These are the dimensions of the  grid based on
+                  # the primitive vectors
+
+nshiftk1 1        # Definition of the different grids of the reciprocal space
+shiftk1  0.0 0.0 0.5
+
+prtden1  1        # Print the density, for use by dataset 2
+#toldff1  1.0d-10
+tolrff1  1.0d-10
+
+
+#Dataset 2 : the band structure
+iscf2    -2
+getden2  -1
+kptopt2  -11        # will have these many segments in the band structure
+nband2   100        # presently, No SOC 20 per 5 atoms 14 valence 6 conduction
+#ndivk2   15 39 40 39 10 38 # Length of each segment
+ndivsm2  21
+kptbounds2
+         0.0 0.0 0.0 #G
+         0.5 0.0 0.5 #X
+         0.50000 0.25000 0.75000 #W
+         0.37500 0.37500 0.75000 #K
+         0.0 0.0 0.0 #G
+         0.50000 0.50000 0.50000 #L
+         0.62500 0.25000 0.62500 #U
+         0.50000 0.25000 0.75000 #W
+         0.50000 0.50000 0.50000 #L
+         0.37500 0.37500 0.75000 #K
+         0.62500 0.25000 0.62500 #U
+         0.5 0.0 0.5 #X
+
+
+tolwfr2  1.0d-12
+enunit2  1             # Will output the eigenenergies in eV
+
+
+#Printing files with information for analysis
+prtvha 0               # Will produce a file with information on the Hartree potential
+prtvpsp 0             #   Will produce a file with information on the Local Pseudo Potential
+prtvxc 0               #  Will produce a file with information on the XC potential
+
+prtvclmb 0           # Will produce a file with information on the Coulomb Potential
+                            # (Hartree + Pseudo)
+prtvhxc 0             #  Will produce a file with information on the sum of Hartree + XC
+
+prtpot 1               # provide output of the total (Kohn-Sham) potential (sum of local
+                           # pseudo-potential, Hartree potential, and xc potential).
+
+
