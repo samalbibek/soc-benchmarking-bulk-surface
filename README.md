@@ -1,4 +1,4 @@
-# GW + SOC benchmarking for bulk materials and surfaces — data
+# DFT + SOC benchmarking for bulk materials and surfaces — data
 
 **Authors:** Bibek Samal, Jan Wilhelm
 
@@ -16,6 +16,9 @@ All files are stored exactly as produced by the codes, except that the
 their original location (mainly band-structure outputs such as
 `bandstructure_SCF_and_G0W0_plus_SOC`, `band.bs`, `band100*.out`,
 `mote2.bands`, and some `aims.out` / `cp2k.out` logs).
+
+Note: `bandstructure_SCF_and_G0W0_plus_SOC` is the file name CP2K uses by
+default; in this work these files contain **DFT+SOC** band structures (no GW).
 
 To restore all of them at once (needs `xz`, available on most Linux/macOS systems):
 
