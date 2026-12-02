@@ -1,13 +1,15 @@
-# DFT + SOC benchmarking for bulk materials and surfaces — data
+# Data for: Spin-orbit coupling from Gaussian pseudopotentials for bulk crystals, topological surfaces and moiré superlattices
 
 **Authors:** Bibek Samal, Jan Wilhelm
 
-This repository contains the input and output files of all calculations
-shown in the figures of the paper. Each top-level folder corresponds to one
+This repository contains the input and output files of all DFT+SOC
+calculations shown in the figures of the paper *"Spin-orbit coupling from
+Gaussian pseudopotentials for bulk crystals, topological surfaces and moiré
+superlattices"*. Each top-level folder corresponds to one
 figure of the main text (`fig1`–`fig3`) or of the Supplementary Information
 (`figS1`–`figS8`).
 
-<!-- TODO: add paper title, arXiv link and DOI once available -->
+<!-- TODO: add arXiv link and DOI once available -->
 
 ## Large files are compressed
 
